@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Noctua renders</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow:hidden}body{width:1200px;background:#040706;color:#efe8d8;font-family:'Segoe UI Variable Text','Segoe UI',sans-serif;padding:30px 0}
+header{text-align:center;margin-bottom:24px}header b{font:600 34px 'Sitka Display',Georgia,serif;color:#e0bd78}header p{color:#8fa398;font-size:14px;margin-top:4px}
+main{display:grid;grid-template-columns:repeat(3,360px);gap:36px 30px;justify-content:center}
+figcaption{text-align:center;margin-top:12px;font-size:12px;letter-spacing:3px;color:#8fa398;text-transform:uppercase}
+.p{width:360px;height:770px;border-radius:50px;border:7px solid #161b19;outline:1px solid #404944;overflow:hidden;position:relative;padding:20px 22px;background:radial-gradient(100% 45% at 85% 0,#2b4030 0,transparent 70%),linear-gradient(#0c1b15,#060e0a)}
+.status{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin:-4px 4px 18px;opacity:.8}
+h1{font:600 42px/.98 'Sitka Display',Georgia,serif;letter-spacing:-.8px;margin:10px 0 16px}h1 i{color:#e0bd78}
+h2{font:600 28px/1.05 'Sitka Display',Georgia,serif}
+h3{font:600 17px 'Sitka Text',Georgia,serif}
+small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#91a69a}
+p{font-size:12.5px;line-height:1.55;color:#c3cdc4}
+.g{color:#e0bd78}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card{background:linear-gradient(160deg,#ffffff10,#ffffff05);border:1px solid #ffffff14;border-radius:22px;padding:14px 16px;margin-bottom:10px}
+.lit{border-color:#e0bd7866}
+.num{font:600 28px 'Sitka Display',Georgia,serif;color:#e0bd78;white-space:nowrap}
+.btn{background:linear-gradient(100deg,#bd944c,#f3dca8 60%,#d2ac66);color:#191507;text-align:center;border-radius:40px;padding:14px;font-weight:700;font-size:14px;box-shadow:0 10px 30px #e0bd7838,inset 0 1px #fff8}
+.ghost{border:1px solid #e0bd7855;color:#e0bd78;text-align:center;border-radius:40px;padding:12px;font-size:13px}
+.seg{display:flex;background:#00000055;border:1px solid #ffffff12;border-radius:30px;padding:4px;font-size:12px}
+.seg span{flex:1;text-align:center;padding:7px;border-radius:30px}.seg .on{background:linear-gradient(100deg,#c9a259,#f0d69e);color:#171407;font-weight:700}
+.nav{position:absolute;bottom:12px;left:14px;right:14px;display:flex;justify-content:space-around;padding:10px 0;border-radius:30px;background:#101f18f2;border:1px solid #ffffff16;box-shadow:0 -10px 30px #060e0a;font-size:10px;color:#71877b;text-align:center}
+.nav svg{display:block;margin:0 auto 3px}.nav .on{color:#e0bd78}
+.arch{border-radius:158px 158px 24px 24px;border:1px solid #e0bd7850;background:radial-gradient(55% 45% at 50% 42%,#e0bd7840,transparent),linear-gradient(#1d3b2d,#0e2118);text-align:center;padding:14px;margin-bottom:12px;box-shadow:inset 0 0 0 6px #0c1b15,inset 0 0 0 7px #e0bd7822}
+.stage{text-align:center;background:radial-gradient(50% 50% at 50% 45%,#e0bd7833,transparent 70%)}
+.thumb{width:58px;height:66px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#35543f,#10231a);display:flex;align-items:center;justify-content:center;flex:none}
+.item{justify-content:flex-start}.item>div:nth-child(2){flex:1}
+.tick{width:28px;height:28px;border-radius:50%;border:1.5px solid #e0bd7877;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}.tick.on{background:#e0bd78;color:#14210f;border-color:#e0bd78}
+.chips{display:flex;gap:8px;margin-top:10px;font-size:11.5px}.chips span{flex:1;text-align:center;border:1px solid #ffffff20;border-radius:14px;padding:9px 2px}.chips .on{border-color:#e0bd78;background:#e0bd7826;color:#f3dca8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.grid2 .card{margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px;font-size:11px;text-align:center}.cal span{padding:6px 0;border-radius:9px;background:#ffffff0a}.cal .d{background:#e0bd78;color:#14210f;font-weight:700}.cal .h{background:#e0bd7850}
+.ring{border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center}.ring>div{border-radius:50%;background:#0b1812;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sw{width:36px;height:20px;border-radius:12px;background:#e0bd78;position:relative;flex:none}.sw:after{content:'';position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#10231a}
+.line{display:flex;gap:12px;position:relative;padding-bottom:12px}.line:before{content:'';position:absolute;left:4px;top:14px;bottom:0;width:1px;background:#e0bd7840}.line>i{width:9px;height:9px;border-radius:50%;background:#e0bd78;margin-top:6px;flex:none}.line>div{flex:1}
+.bar{height:6px;border-radius:6px;background:#ffffff14;margin-top:8px}.bar i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,#bd944c,#f3dca8)}
+</style>
+<body><header><b></b><p></p></header><main></main>
+<script>
+const P={
+ hf:{co:'Bare Anatomy',n:'Anti Hair Fall',full:'Anti Hair Fall Shampoo',size:'100 ml',dose:'3–5 ml',key:'Adenosine · Peptides · pH 4.6',when:'Alternate wash days, 7:30 AM',how:'Massage into wet scalp and lengths for 1–2 min, rinse 30 sec.',why:'Cuts breakage without drying wavy hair.',works:'Adenosine and biotinoyl tripeptide-1 help anchor weak roots. A sulphate-free, pH 4.6 base is gentle on the scalp.'},
+ ad:{co:'Bare Anatomy',n:'Anti-Dandruff',full:'Anti-Dandruff Shampoo',size:'100 ml',dose:'3–5 ml'},
+ sp:{co:'Arata',n:'Sea Salt Spray',full:'Texturising Styling Spray',size:'50 ml',dose:'4–5 sprays',key:'Dead Sea salt · Niacinamide · UV filters',when:'Mornings, Mon–Sat',how:'Shake, hold 6–8 inches away, spray lengths only, scrunch.',why:'Adds dry, messy volume so hair looks thicker.',works:'Salt and magnesium sulfate soak up surface oil and separate strands. UV filters shield against sun.'},
+ se:{co:'Pilgrim',n:'Growth Serum',full:'Redensyl + Anagain Serum',size:'30 ml',dose:'1 ml',key:'3% Redensyl · 4% Anagain',when:'Every night, dry scalp'}};
+
+let uid=0;
+// bottle(kind,height): drawn glass/plastic with side shading, highlight and floor shadow
+function bottle(k,h){
+ const i='b'+(uid++);
+ const c={hf:['#0f2b22','#3f7a61','#a9d3bd','Anti Hair','Fall'],ad:['#10252e','#3b6d80','#a8d0dc','Anti','Dandruff'],sp:['#5d5443','#cfc3a6','#fff6de','Texture','Spray'],se:['#0c2116','#2f6b45','#9fd0ac','Hair Growth','Serum']}[k];
+ const gold=`url(#${i}g)`,body=`url(#${i}b)`;
+ const shape={
+  hf:'M58 62 Q58 48 78 46 L122 46 Q142 48 142 62 L146 246 Q146 262 128 263 L72 263 Q54 262 54 246 Z',
+  sp:'M70 92 Q70 76 86 72 L114 72 Q130 76 130 92 L130 250 Q130 263 116 263 L84 263 Q70 263 70 250 Z',
+  se:'M54 128 Q54 104 84 96 L84 82 L116 82 L116 96 Q146 104 146 128 L146 244 Q146 263 126 263 L74 263 Q54 263 54 244 Z'};
+ shape.ad=shape.hf;
+ const top={
+  hf:`<rect x="78" y="14" width="44" height="34" rx="6" fill="${gold}"/><rect x="78" y="22" width="44" height="1.5" fill="#0005"/>`,
+  sp:`<path d="M80 30 h34 q8 0 8 8 v4 h-42z" fill="${gold}"/><rect x="66" y="34" width="16" height="7" rx="2" fill="${gold}"/><rect x="88" y="42" width="24" height="14" fill="${gold}"/><rect x="82" y="54" width="36" height="20" rx="3" fill="${gold}"/>`,
+  se:`<path d="M88 46 Q86 8 100 8 Q114 8 112 46z" fill="#121a16"/><rect x="78" y="44" width="44" height="40" rx="5" fill="${gold}"/>`};
+ top.ad=top.hf;
+ const rib=k=='se'||k=='hf'||k=='ad'?[...Array(9)].map((_,n)=>`<rect x="${82+n*4.4}" y="${k=='se'?50:26}" width="1.3" height="${k=='se'?28:18}" fill="#0003"/>`).join(''):'';
+ const ink=k=='sp'?'#2b281f':'#16291f', y=k=='se'?150:k=='sp'?135:118;
+ return `<svg height="${h}" viewBox="30 0 140 285" style="display:inline-block;vertical-align:middle">
+ <defs><linearGradient id="${i}b"><stop offset="0" stop-color="${c[0]}"/><stop offset=".3" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset=".92" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
+ <linearGradient id="${i}g"><stop offset="0" stop-color="#6d5127"/><stop offset=".28" stop-color="#f8e4b0"/><stop offset=".55" stop-color="#c39b53"/><stop offset=".8" stop-color="#8a6932"/><stop offset="1" stop-color="#dfc083"/></linearGradient>
+ <radialGradient id="${i}s"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="102" cy="266" rx="68" ry="13" fill="url(#${i}s)"/>
+ ${top[k]}${rib}<path d="${shape[k]}" fill="${body}"/>
+ <rect x="${k=='sp'?78:64}" y="${k=='se'?124:96}" width="7" height="${k=='se'?122:150}" rx="3.5" fill="#fff" opacity=".22"/>
+ <rect x="${k=='sp'?120:134}" y="${k=='se'?130:90}" width="2.5" height="${k=='se'?112:152}" rx="1" fill="#fff" opacity=".28"/>
+ <rect x="${k=='sp'?70:54}" y="${y}" width="${k=='sp'?60:92}" height="84" fill="#efe8d6"/>
+ <rect x="${k=='sp'?70:54}" y="${y}" width="${k=='sp'?60:92}" height="84" fill="url(#${i}b)" opacity=".13"/>
+ <g text-anchor="middle" fill="${ink}" font-family="Sitka Display,Georgia">
+ <text x="100" y="${y+19}" font-size="7" letter-spacing="2" font-family="Segoe UI">${P[k].co.toUpperCase()}</text>
+ <path d="M88 ${y+27}h24" stroke="#b08d4c"/>
+ <text x="100" y="${y+44}" font-size="${k=='sp'?13:14}" font-weight="600">${c[3]}</text><text x="100" y="${y+59}" font-size="${k=='sp'?13:14}" font-weight="600">${c[4]}</text>
+ <text x="100" y="${y+76}" font-size="7" font-family="Segoe UI">${P[k].size}</text></g></svg>`;
+}
+const icon={Today:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',History:'M4 20V10M10 20V4M16 20v-7M22 20H2',Settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'};
+const nav=a=>`<div class="nav">${Object.entries(icon).map(([n,d])=>`<span class="${n==a?'on':''}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${d}"/></svg>${n}</span>`).join('')}</div>`;
+const phone=(cap,body,tab)=>`<figure><div class="p"><div class="status"><span>9:41</span><span>▮▮▮ ◗</span></div>${body}${tab?nav(tab):''}</div><figcaption>${cap}</figcaption></figure>`;
+const seg=`<div class="seg"><span class="on">Hair care</span><span>Skincare</span></div>`;
+const head=`<div class="row" style="margin-bottom:12px"><small>Mon · 21 December</small><small class="g">Day 1</small></div>`;
+const item=(k,sub,right)=>`<div class="card row item"><div class="thumb">${bottle(k,58)}</div><div><h3>${P[k].n}</h3><small>${sub}</small></div>${right}</div>`;
+const num=t=>`<div class="num">${t}</div>`, tick=on=>`<div class="tick ${on?'on':''}">${on?'✓':''}</div>`;
+const cal=`<div class="cal">${[21,22,23,24,25,26,27,28,29,30,31,1,2,3].map((d,n)=>`<span class="${n==2||n==6?'h':n<9?'d':''}">${d}</span>`).join('')}</div>`;
+const ring=(s,pct,inner)=>`<div class="ring" style="width:${s}px;height:${s}px;background:conic-gradient(#e0bd78 0 ${pct}%,#ffffff14 0)"><div style="width:${s-20}px;height:${s-20}px">${inner}</div></div>`;
+const block=(t,x)=>`<div class="card"><small class="g">${t}</small><p style="margin-top:5px">${x}</p></div>`;
+
+// shared screens, styled per variant
+const detail=(k,v)=>{const d=P[k];
+ const facts=`<div class="grid2" style="grid-template-columns:1fr 1fr 1fr">${[['Total',d.size],['Use',k=='sp'?'3–5':d.dose],['Lasts',k=='sp'?'~4 mo':'~14 wk']].map(([a,b])=>`<div class="card" style="padding:9px;text-align:center"><small>${a}</small><h3 class="g">${b}</h3></div>`).join('')}</div>`;
+ const top=v==1?`<div class="arch" style="height:220px">${bottle(k,190)}</div><small class="g">${d.co}</small><h2 style="margin:2px 0 10px">${d.full}</h2>`
+  :v==2?`<div class="stage" style="height:230px">${bottle(k,228)}</div><div style="text-align:center;margin-bottom:10px"><small class="g">${d.co}</small><h2>${d.full}</h2></div>`
+  :`<div class="row card lit" style="height:200px"><div><small class="g">${d.co}</small><h2 style="margin:6px 0">${d.full}</h2><small>${d.key}</small></div>${bottle(k,172)}</div>`;
+ return `<div class="row" style="margin-bottom:8px"><span class="g">‹ Back</span><small>Product</small></div>${top}${facts}${block('When',d.when)}${block('How to use',d.how)}${block('Why you use it',d.why)}${block('How it works',d.works)}`;};
+const check=v=>{const one=(k,s,on)=>v==2?`<div class="row" style="padding:13px 0;border-bottom:1px solid #ffffff14"><div><h3>${P[k].n}</h3><small>${s}</small></div>${tick(on)}</div>`:item(k,s,tick(on));
+ return `<small>Night check-in · 9:00 PM</small><h1>How did<br><i>today go?</i></h1>${v==3?ring(112,66,'<h2 class="g">2 / 3</h2><small>done</small>')+'<br>':''}${one('hf','3–5 ml',1)}${one('sp','4–5 sprays',1)}<div class="card lit" style="margin-top:${v==2?14:0}px"><div class="row"><div><h3>Growth serum</h3><small>How much did you use?</small></div>${v==3?'':bottle('se',62)}</div><div class="chips"><span class="on">Full dropper</span><span>Half</span><span>Skipped</span></div></div><div class="card"><small>Tomorrow · Tuesday</small><h3 style="margin-top:4px">No wash · 3 sprays · Serum</h3></div><div class="btn">Save tonight</div>`;};
+const tracker=v=>{const left=`<div class="card"><div class="row"><h3>Serum left</h3>${num('13 ml')}</div><small>17 ml used · about 340 drops</small><div class="bar"><i style="width:43%"></i></div></div>`;
+ const washes=`<div class="grid2"><div class="card">${num(4)}<small>Anti Hair Fall washes</small></div><div class="card">${num(4)}<small>Anti-Dandruff washes</small></div></div>`;
+ const month=`<div class="card"><h3>December – January</h3>${cal}</div>`;
+ const hero=v==1?ring(180,72,'<h1 style="margin:0">72%</h1><small>completed</small>')+'<br>':v==2?`<div class="card lit"><div class="row"><div><h1 style="margin:0;font-size:64px" class="g">18</h1><small>days on your routine</small></div><div style="text-align:right"><h2>72%</h2><small>completed</small></div></div><div class="bar"><i style="width:72%"></i></div></div>`:`<div class="card lit row">${ring(120,72,'<h2>72%</h2>')}<div><h2 class="g">18 days</h2><small>9 day best streak</small></div></div>`;
+ return `<small>Example after 18 days</small><h1>Steady <i>wins.</i></h1>${hero}${washes}${left}${month}`;};
+const plan=v=>{const days=[['Mon 21','Anti Hair Fall','4–5 sprays',1],['Tue 22','No wash','3 sprays'],['Wed 23','Anti-Dandruff','4–5 sprays',1],['Thu 24','No wash','3 sprays'],['Fri 25','Anti Hair Fall','4–5 sprays',1],['Sat 26','No wash','3 sprays'],['Sun 27','Rest day','Serum only']];
+ const rows=days.map(([d,a,b,w])=>v==1?`<div class="card ${w?'lit':''} row" style="padding:10px 16px"><div><small>${d}</small><h3>${a}</h3></div><span class="g" style="font-size:12px">${b}</span></div>`
+  :v==2?`<div class="line"><i style="${w?'':'background:#3b5446'}"></i><div><small>${d} December</small><h3 class="${w?'g':''}">${a}</h3><p>${b} · Serum 9 PM</p></div></div>`
+  :`<div class="card ${w?'lit':''}" style="margin:0;height:${w?120:96}px"><small>${d}</small><h3 style="margin:5px 0">${a}</h3><p>${b}</p></div>`).join('');
+ return `<small>Week 1</small><h1>Your <i>week.</i></h1>${v==3?`<div class="grid2">${rows}</div>`:rows}`;};
+const set=v=>{const prod=['hf','ad','sp','se'].map(k=>v==3?`<div class="card" style="margin:0;text-align:center">${bottle(k,96)}<h3 style="font-size:14px">${P[k].n}</h3><small>Edit · Remove</small></div>`:item(k,P[k].co+' · '+P[k].size,'<span class="g" style="font-size:12px">Edit ›</span>')).join('');
+ const t=(a,b,r)=>`<div class="card row" style="padding:11px 16px"><div><h3>${a}</h3><small>${b}</small></div>${r}</div>`;
+ return `<h1>Settings</h1><small style="margin-bottom:8px">My products</small>${v==3?`<div class="grid2">${prod}</div>`:prod}<div class="ghost" style="margin-bottom:12px">+ Add a product</div>${t('Morning','What to use today',num('6:00'))}${t('Night','Serum and attendance',num('9:00'))}${t('Notifications','On','<div class="sw"></div>')}`;};
+
+// three different home screens
+const home={
+1:head+seg+`<h1>Wash day,<br><i>done right.</i></h1><div class="arch" style="height:270px">${bottle('hf',192)}<h2>Anti Hair Fall</h2><small>Bare Anatomy · 3–5 ml</small></div>${item('sp','Damp lengths',num('4–5'))}<div class="btn">Mark morning done</div>`,
+2:head+seg+`<div class="stage" style="height:330px;margin-top:6px;position:relative"><div style="position:absolute;left:12px;bottom:4px;opacity:.9">${bottle('se',172)}</div><div style="position:absolute;right:12px;bottom:4px;opacity:.9">${bottle('sp',196)}</div><div style="position:relative;top:14px">${bottle('hf',305)}</div></div><h1 style="text-align:center;font-size:36px">Today’s <i>ritual</i></h1>${[['1','Anti Hair Fall','Morning wash','3–5 ml'],['2','Sea Salt Spray','After the wash','4–5'],['3','Growth Serum','9 PM, dry scalp','1 ml']].map(([n,a,b,c])=>`<div class="row" style="padding:10px 0;border-bottom:1px solid #ffffff14"><span class="num">${n}</span><div style="flex:1"><h3>${a}</h3><small>${b}</small></div><span class="g">${c} ›</span></div>`).join('')}`,
+3:`<div class="row"><div><small>Monday · Day 1</small><h2>Good morning.</h2></div><div class="tick">☾</div></div><div style="margin:14px 0">${seg}</div>${ring(226,33,`${bottle('hf',150)}<small>Wash day</small>`)}<div style="text-align:center;margin:10px 0"><h2>Anti Hair Fall</h2><small>1 of 3 steps done · 3–5 ml</small></div><div class="grid2"><div class="card" style="text-align:center">${bottle('sp',90)}<h3>4–5 sprays</h3><small>Morning</small></div><div class="card lit" style="text-align:center">${bottle('se',90)}<h3>1 ml serum</h3><small>9 PM</small></div></div><div class="btn">Mark morning done</div>`};
+
+const V=+location.hash.slice(1)||1;
+document.querySelector('header b').textContent='Noctua · Design '+V+' · '+['Atelier','Gallery','Orbit'][V-1];
+document.querySelector('header p').textContent=['Arched frames and calm cards','Big product photography and editorial lists','Progress rings and tiles'][V-1];
+document.querySelector('main').innerHTML=[
+ phone('Today',home[V],'Today'),phone('Product details',detail('sp',V)),phone('Night check-in',check(V)),
+ phone('Week plan',plan(V),'Plan'),phone('Tracker',tracker(V),'History'),phone('Settings',set(V),'Settings')].join('');
+</script></body></html>

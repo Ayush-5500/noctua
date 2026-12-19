@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Three looks</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8b8b90;font-family:'Segoe UI',sans-serif;padding:24px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+h2{color:#fff;text-align:center;margin-bottom:10px;font-size:20px}
+.p{width:340px;height:700px;border-radius:44px;border:9px solid #111;overflow:hidden;padding:30px 20px 0;position:relative;box-shadow:0 20px 50px #0006}
+.p>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.p>:nth-child(2){animation-delay:.08s}.p>:nth-child(3){animation-delay:.16s}.p>:nth-child(4){animation-delay:.24s}.p>:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:16px 0 20px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+small{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+
+/* A */
+.a{background:radial-gradient(120% 60% at 80% 0,#3a2f1c,#0d0c0b 60%);color:#efe6d6}
+.a h1{font:400 40px/1.1 Georgia,serif;margin:8px 0 22px}.a h1 i{color:#d9b36c}
+.a .card{border:1px solid #d9b36c40;background:#ffffff08;border-radius:22px;padding:18px;margin-bottom:12px}
+.a .big{font:400 26px Georgia,serif;margin:6px 0 2px}
+.a .btn{background:linear-gradient(100deg,#c59a4f,#ecd39a);color:#1a140a;text-align:center;border-radius:40px;padding:14px;font-weight:600}
+.a .nav{color:#8d8473;border-top:1px solid #ffffff12}.a .nav b{color:#d9b36c}
+
+/* B */
+.b{background:#f4efe4;color:#17362a}
+.b h1{font:700 46px/.98 Georgia,serif;letter-spacing:-1px;margin:10px 0 16px}
+.b .hero{height:220px;border-radius:120px 120px 18px 18px;background:#17362a;color:#f4efe4;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;margin-bottom:14px}
+.bottle{width:56px;height:104px;border-radius:14px 14px 10px 10px;background:linear-gradient(90deg,#c8d8b8,#eef3df 40%,#a9bf97);position:relative;margin-bottom:14px}
+.bottle:before{content:'';position:absolute;top:-18px;left:16px;width:24px;height:18px;background:#d9a441;border-radius:5px 5px 0 0}
+.b .line{border-top:1px solid #17362a33;padding:13px 0}.b .line b{font:700 17px Georgia,serif}
+.b .nav{background:#f4efe4;border-top:1px solid #17362a}
+
+/* C */
+.c{background:#1b1340;color:#fff;font-family:'Segoe UI Black','Segoe UI',sans-serif}
+.c h1{font-size:40px;line-height:1;margin:10px 0 16px;text-transform:uppercase}
+.c .flame{background:#ffd23f;color:#1b1340;border-radius:30px;padding:6px 14px;font-size:14px}
+.c .card{border-radius:28px;padding:18px;margin-bottom:12px;box-shadow:0 6px 0 #0005}
+.c .num{font-size:56px;line-height:1}
+.c .two{display:flex;gap:12px}.c .two .card{flex:1}
+.c .nav{background:#2a1f5c;border-radius:26px 26px 0 0}.c .nav b{color:#c6ff4a}
+</style>
+
+<div><h2>A · Dark Luxury</h2><div class="p a">
+<div class="row"><small>Mon · 21 December</small><small>Day 1</small></div>
+<h1>Today is a<br><i>wash day.</i></h1>
+<div class="card"><small>Shampoo</small><div class="big">Anti Hair Fall</div><div>3–5 ml · massage 1–2 min</div></div>
+<div class="card row"><div><small>Styling spray</small><div class="big">4–5 sprays</div></div><div>Damp lengths</div></div>
+<div class="card row"><div><small>Tonight · 9 PM</small><div class="big">Serum 1 ml</div></div><div>30 ml left</div></div>
+<div class="btn">Mark morning done</div>
+<div class="nav"><b>Today</b><span>Plan</span><span>History</span><span>Settings</span></div>
+</div></div>
+
+<div><h2>B · Fresh Editorial</h2><div class="p b">
+<small>The Monday edit · Day 1</small>
+<h1>Wash day,<br>done right.</h1>
+<div class="hero"><div class="bottle"></div><b>Anti Hair Fall</b><small>3–5 ml · massage 1–2 min</small></div>
+<div class="line row"><div><b>Sea salt spray</b><br><small>Damp lengths</small></div><b>4–5</b></div>
+<div class="line row"><div><b>Growth serum</b><br><small>Tonight 9 PM</small></div><b>1 ml</b></div>
+<div class="nav"><b>Today</b><span>Plan</span><span>History</span><span>Settings</span></div>
+</div></div>
+
+<div><h2>C · Bold &amp; Playful</h2><div class="p c">
+<div class="row"><small>Monday</small><span class="flame">🔥 0 day streak</span></div>
+<h1>Wash<br>day!</h1>
+<div class="card" style="background:#ff5c8a"><small>Shampoo</small><div style="font-size:26px">Anti Hair Fall</div>3–5 ml · 1–2 min</div>
+<div class="two"><div class="card" style="background:#c6ff4a;color:#1b1340"><div class="num">4</div>sprays</div><div class="card" style="background:#4ad6ff;color:#1b1340"><div class="num">1</div>ml serum</div></div>
+<div class="card" style="background:#fff;color:#1b1340;text-align:center">LET'S GO →</div>
+<div class="nav"><b>Today</b><span>Plan</span><span>History</span><span>Settings</span></div>
+</div></div>
+</html>

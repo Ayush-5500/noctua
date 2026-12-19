@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Noctua</title>
+<style>
+@font-face{font-family:Lit;src:url(serif.ttf);font-weight:200 900}
+@font-face{font-family:Lit;src:url(serif-italic.ttf);font-weight:200 900;font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#060e0a}
+body{min-height:100vh;color:#efe8d8;font:14px/1.4 Roboto,'Segoe UI',sans-serif;background:radial-gradient(100% 320px at 85% 0,#2b4030 0,transparent 100%),linear-gradient(#0c1b15,#060e0a 70%);user-select:none}
+main{padding:20px 22px 104px;max-width:520px;margin:0 auto}
+main>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+main>:nth-child(2){animation-delay:.04s}main>:nth-child(3){animation-delay:.08s}main>:nth-child(4){animation-delay:.12s}main>:nth-child(5){animation-delay:.16s}main>:nth-child(n+6){animation-delay:.2s}
+main.still>*{animation:none}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h1{font:600 40px/1 Lit,serif;letter-spacing:-1px;margin:8px 0 14px}h1 i{color:#e0bd78}
+h2{font:600 27px/1.1 Lit,serif}h3{font:600 17px/1.25 Lit,serif}
+small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#91a69a}
+p{font-size:13px;line-height:1.55;color:#c3cdc4}
+.g{color:#e0bd78}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.grow{flex:1;min-width:0}
+.card{background:linear-gradient(160deg,#ffffff10,#ffffff05);border:1px solid #ffffff14;border-radius:22px;padding:13px 16px;margin-bottom:10px}
+.lit{border-color:#e0bd7866}.tap{transition:transform .15s}.tap:active{transform:scale(.97)}
+.num{font:600 26px Lit,serif;color:#e0bd78;text-align:right;flex:none;max-width:45%;line-height:1.15}
+.btn,.ghost{display:block;width:100%;text-align:center;border-radius:40px;padding:14px;font:700 14px Roboto,sans-serif;margin:6px 0 10px;transition:transform .15s}
+.btn{background:linear-gradient(100deg,#bd944c,#f3dca8 60%,#d2ac66);color:#191507;border:0;box-shadow:0 10px 30px #e0bd7838}
+.ghost{background:none;border:1px solid #e0bd7855;color:#e0bd78;font-weight:500}.btn:active,.ghost:active{transform:scale(.97)}
+.seg{position:relative;display:flex;background:#00000055;border:1px solid #ffffff12;border-radius:30px;padding:4px;font-size:12px;margin-bottom:12px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:30px;background:linear-gradient(100deg,#c9a259,#f0d69e);transition:transform .35s cubic-bezier(.3,.9,.3,1)}
+.seg.r i{transform:translateX(100%)}.seg span{position:relative;flex:1;text-align:center;padding:8px}.seg span.on{color:#171407;font-weight:700}
+nav{position:fixed;bottom:12px;left:14px;right:14px;max-width:492px;margin:auto;display:flex;justify-content:space-around;padding:10px 0;border-radius:30px;background:#101f18f5;border:1px solid #ffffff16;box-shadow:0 -10px 30px #060e0a;font-size:10px;color:#71877b;text-align:center}
+nav span{flex:1;transition:color .2s}nav svg{display:block;margin:0 auto 3px}nav .on{color:#e0bd78}
+.arch{border-radius:200px 200px 24px 24px;border:1px solid #e0bd7850;background:radial-gradient(55% 45% at 50% 42%,#e0bd7840,transparent),linear-gradient(#1d3b2d,#0e2118);text-align:center;padding:16px 12px 14px;margin-bottom:10px;box-shadow:inset 0 0 0 6px #0c1b15,inset 0 0 0 7px #e0bd7822}
+.arch svg,.arch img{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+img.ph{object-fit:cover;border-radius:14px;border:1px solid #e0bd7840}
+.thumb{width:50px;height:58px;border-radius:15px;background:radial-gradient(circle at 50% 30%,#35543f,#10231a);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.tick{width:30px;height:30px;border-radius:50%;border:1.5px solid #e0bd7877;display:flex;align-items:center;justify-content:center;flex:none;transition:.25s}.tick.on{background:#e0bd78;color:#14210f;border-color:#e0bd78;transform:scale(1.08)}
+.chips{display:flex;gap:8px;margin-top:10px;font-size:12px}.chips span{flex:1;text-align:center;border:1px solid #ffffff20;border-radius:14px;padding:10px 2px;transition:.2s}.chips .on{border-color:#e0bd78;background:#e0bd7826;color:#f3dca8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.grid>.card{margin:0;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.three .card{margin:0;padding:8px 4px;text-align:center}
+.bar{height:6px;border-radius:6px;background:#ffffff14;margin-top:8px;overflow:hidden}.bar i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,#bd944c,#f3dca8);animation:grow 1s ease both}@keyframes grow{from{width:0}}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;margin-top:8px}.month em{font-style:normal;font-size:9px;letter-spacing:1px;color:#91a69a}.month span{height:32px;line-height:32px;border-radius:10px;background:#ffffff0a}.month .d{background:#e0bd78;color:#14210f;font-weight:700}.month .h{background:#e0bd7850}.month .off{background:none;color:#5d7066}.month .t{outline:1.5px solid #f3dca8;outline-offset:-1px}
+.day{display:flex;gap:12px;position:relative;margin-bottom:10px}.day>i{width:9px;height:9px;border-radius:50%;background:#3b5446;margin-top:30px;flex:none}
+.day:has(+.day):before{content:'';position:absolute;left:4px;top:42px;bottom:-36px;width:1px;background:#e0bd7840}
+.day>div{flex:1;border:1px solid #ffffff14;background:#ffffff08;border-radius:18px;padding:9px 14px}.day.w>i{background:#e0bd78}.day.w>div{border-color:#e0bd7866}
+.steps{display:flex;gap:10px;margin-top:8px;font-size:13px;color:#d5ddd6}.steps b{width:20px;height:20px;border-radius:50%;background:#e0bd78;color:#14210f;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.pics div{background:radial-gradient(circle at 50% 30%,#2a4634,#0f2118);border:1.5px solid #ffffff14;border-radius:16px;text-align:center;padding:6px 2px 5px;font-size:11px;color:#c3cdc4;min-height:80px}.pics svg{display:block;margin:0 auto 2px}.pics .on{border-color:#e0bd78;color:#f3dca8}
+.shot{aspect-ratio:3/4;border-radius:18px;border:1px dashed #e0bd7866;background:#ffffff08;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#91a69a;font-size:26px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot b{position:absolute;bottom:0;left:0;right:0;padding:5px;text-align:center;font:600 11px Roboto,sans-serif;background:#060e0acc;color:#efe8d8}
+label{display:block;margin-bottom:10px}label small{margin-bottom:5px}
+input,textarea,select{width:100%;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:11px 13px;color:#efe8d8;font:14px Roboto,sans-serif;user-select:text;color-scheme:dark}
+input:focus,textarea:focus,select:focus{outline:1.5px solid #e0bd78}option{background:#10231a}
+.row input[type=time],.row input[type=date]{width:auto;font:600 19px Lit,serif;color:#e0bd78;background:none;border:0;padding:4px}
+.row input[type=date]{font-size:16px}
+.sw{width:46px;height:26px;border-radius:20px;background:#ffffff22;position:relative;flex:none;transition:.25s}.sw:after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#efe8d8;transition:.25s}.sw.on{background:#e0bd78}.sw.on:after{left:23px;background:#10231a}
+.warn{border-color:#e8a15a88;background:#e8a15a14}
+</style></head>
+<body><main></main><nav></nav>
+<script src="core.js"></script><script src="art.js"></script>
+<script>
+const A = window.Android;
+const START = '2026-12-21';
+const S = (size, ml, amt) => ({ size, ml, amt });
+const DEFAULTS = [
+ {id:'hf',builtin:'hf',cat:'hair',role:'wash',name:'Anti Hair Fall',company:'Bare Anatomy',full:'Anti Hair Fall Shampoo',...S('100 ml',100,4),dose:'3–5 ml',key:'Adenosine · Peptides · pH 4.6',
+  head:'Wet hair and scalp',steps:['Wet your hair with cool or lukewarm water','Take 1–2 pumps (a ₹5 coin size)','Massage into the scalp with fingertips for 1–2 minutes','Pull the lather to the ends and rinse for 30 seconds'],
+  tip:'On alternate wash days, in your morning bath. No waiting time.',why:'Cuts breakage without drying wavy hair.',works:'Adenosine and biotinoyl tripeptide-1 help anchor weak roots. The sulphate-free, pH 4.6 base is gentle on the scalp.'},
+ {id:'ad',builtin:'ad',cat:'hair',role:'wash',name:'Anti-Dandruff',company:'Bare Anatomy',full:'Expert Anti-Dandruff Shampoo',...S('100 ml',100,4),dose:'3–5 ml',key:'Salicylic acid · Piroctone olamine',
+  head:'Fully wet scalp',steps:['Wet your hair with cool or lukewarm water','Take 1–2 pumps (a ₹5 coin size)','Massage the scalp with fingertips, not nails, for 30–45 seconds','Leave it on for 2 full minutes','Rinse for 30 seconds'],
+  tip:'On alternate wash days, in your morning bath.',why:'Clears oil, flakes and salt spray buildup.',works:'Salicylic acid lifts dead skin and unclogs oil. Piroctone olamine controls the microbes that cause dandruff.'},
+ {id:'sp',builtin:'sp',cat:'hair',role:'styling',name:'Sea Salt Spray',company:'Arata',full:'Texturising Styling Spray',...S('50 ml',50,0.5),dose:'4–5 sprays',dryDose:'3 sprays',key:'Dead Sea salt · Niacinamide · UV filters',
+  head:'Wash day: damp hair',steps:['After your bath, towel-dry','Wait 10–15 minutes','Shake, then spray 4–5 times on hair ends','Scrunch and air-dry 5–10 minutes'],
+  head2:'No-wash day: dry hair',note2:'No waiting. 3 sprays, then shape with your fingers.',tip:'Hold it 6–8 inches away and keep it off the scalp. Sunday: only if you are going out.',why:'Adds dry, messy volume so hair looks thicker.',works:'Dead Sea salt and magnesium sulfate soak up surface oil and separate strands. UV filters shield against sun.'},
+ {id:'se',builtin:'se',cat:'hair',role:'night',name:'Growth Serum',company:'Pilgrim',full:'3% Redensyl + 4% Anagain Serum',...S('30 ml',30,1),dose:'1 ml (1 dropper)',key:'Redensyl · Anagain · Capilia Longa',
+  head:'Completely dry scalp',steps:['After a bath, wait 15–20 minutes until roots are dry','Part your hair so you can see the skin','1 dropper: 6–8 drops on the crown, the rest across the top','Massage with finger pads for 30–60 seconds','Leave on overnight. No rinsing'],
+  tip:'Every night, 30–45 minutes before you lie down.',why:'Supports growth on the crown and top.',works:'Redensyl and Anagain are cosmetic actives that aim to keep follicles in their growth phase. Results vary and take months.'}
+];
+const fresh = () => ({ start: START, morning: '06:00', night: '21:00', notif: true, products: JSON.parse(JSON.stringify(DEFAULTS)), log: {}, shots: {} });
+
+let st = fresh(), broken = false;
+// never save over data we could not read
+try { const raw = A ? A.load() : localStorage.noctua; if (raw) st = Object.assign(fresh(), JSON.parse(raw)); } catch (e) { broken = true; alert('Your saved data could not be read. Nothing will be overwritten. Restore a backup in Settings.'); }
+const photoDir = A ? A.photoDir() : '';
+
+function save() {
+  if (broken) return;
+  const json = JSON.stringify(st);
+  if (A) { A.save(json); A.sync(JSON.stringify(notices(st, today()))); } else localStorage.noctua = json;
+}
+
+const today = () => key(new Date());
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const byId = id => st.products.find(p => p.id === id);
+const fmt = (d, o) => toDate(d).toLocaleDateString('en-GB', o);
+const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+
+function art(p, h) {
+  if (p.photo) return `<img class="ph" src="${photoDir}/${esc(p.photo)}" style="height:${h}px;width:${Math.round(h * .76)}px">`;
+  if (p.builtin) return bottle(p.builtin, h);
+  return pack(p.shape || 'bottle', p.color || '#4f9b7c').replace('width="52" height="54"', `width="${Math.round(h * .9)}" height="${Math.round(h * .94)}"`);
+}
+const thumb = p => `<div class="thumb">${art(p, p.photo ? 56 : 52)}</div>`;
+const item = (p, sub, right, go) => `<div class="card row tap" data-go="${go || 'product'}" data-arg="${p.id}">${thumb(p)}<div class="grow"><h3>${esc(p.name)}</h3><small>${esc(sub)}</small></div>${right || ''}</div>`;
+const seg = () => `<div class="seg ${cat === 'skin' ? 'r' : ''}"><i></i><span class="${cat === 'hair' ? 'on' : ''}" data-cat="hair">Hair care</span><span class="${cat === 'skin' ? 'on' : ''}" data-cat="skin">Skincare</span></div>`;
+const back = label => `<div class="row" style="margin-bottom:8px"><span class="g" data-back style="padding:6px 12px 6px 0">‹ Back</span><small>${label}</small></div>`;
+
+let cat = 'hair', stack = [['today']], draft = {}, month = null, angle = 'front', form = null;
+
+const screens = {
+ today() {
+  const d = today(), hr = new Date().getHours(), before = d < st.start;
+  const show = before ? st.start : d, items = due(st, show).filter(i => i.p.cat === cat), log = st.log[d] || {};
+  const top = `<div class="row"><div><small>${fmt(d, {weekday:'short', day:'numeric', month:'long'})}</small><h2>${hr < 12 ? 'Good morning.' : hr < 17 ? 'Good afternoon.' : 'Good evening.'}</h2></div><small class="g">${before ? 'Starts ' + fmt(st.start, {weekday:'short', day:'numeric'}) : 'Day ' + (daysBetween(st.start, d) + 1)}</small></div>`;
+  const wash = WASH_DAYS.includes(weekday(show));
+  const running = low(st).map(p => `<div class="card warn row tap" data-go="product" data-arg="${p.id}"><div><h3>${esc(p.name)} is running low</h3><small>About ${Math.max(0, Math.round((p.ml - used(st, p)) / p.amt))} uses left</small></div><span class="g">›</span></div>`).join('');
+  if (!items.length) return top + `<div style="height:12px"></div>` + seg() + `<div class="card" style="text-align:center;padding:60px 20px"><h2>Nothing here yet</h2><p style="margin-top:8px">Add a ${cat === 'skin' ? 'skin' : 'hair'} product in Settings.</p></div>`;
+  const hero = items.find(i => i.p.role === 'wash') || items[0];
+  const rest = items.filter(i => i !== hero);
+  const morning = items.filter(i => i.p.role !== 'night');
+  const done = morning.length && morning.every(i => log[i.p.id] > 0);
+  return top + `<div style="height:12px"></div>` + seg()
+   + `<h1 style="font-size:32px">${before ? 'Ready for' : cat === 'skin' ? 'Skin care,' : wash ? 'Wash day,' : weekday(show) === 0 ? 'Rest day,' : 'No wash,'}<br><i>${before ? 'Monday.' : cat === 'skin' ? 'today.' : wash ? 'done right.' : weekday(show) === 0 ? 'enjoy it.' : 'keep the texture.'}</i></h1>`
+   + `<div class="arch tap" data-go="product" data-arg="${hero.p.id}">${art(hero.p, 170)}<h2 style="font-size:24px">${esc(hero.p.name)}</h2><small>${esc(hero.p.company)} · ${esc(hero.amount)}</small></div>`
+   + running
+   + rest.map(i => item(i.p, i.p.role === 'night' ? 'Tonight · ' + clock(st.night) : i.p.role === 'styling' ? (wash ? 'Damp lengths' : 'Dry lengths') : i.p.company, `<span class="num">${esc(i.amount.replace(/ sprays?$| \(.*\)$/, ''))}</span>`)).join('')
+   + (before || !morning.length ? '' : done ? `<button class="ghost" data-go="check" data-arg="${d}">Morning done ✓ · Night check-in</button>` : `<button class="btn" data-act="morning">Mark morning done</button>`);
+ },
+
+ product(id) {
+  const p = byId(id), left = p.ml && p.amt ? Math.max(0, Math.round((p.ml - used(st, p)) * 10) / 10) : null;
+  const steps = (p.steps || []).map((t, n) => `<div class="steps"><b>${n + 1}</b><span>${esc(t)}</span></div>`).join('');
+  const block = (t, x) => x ? `<div class="card"><small class="g">${t}</small><p style="margin-top:5px">${esc(x)}</p></div>` : '';
+  return back('Product')
+   + `<div class="card lit row" style="min-height:160px"><div class="grow"><small class="g">${esc(p.company)}</small><h2 style="margin:6px 0">${esc(p.full || p.name)}</h2><small>${esc(p.key || '')}</small></div>${art(p, 140)}</div>`
+   + `<div class="three"><div class="card"><small>Total</small><h3 class="g">${esc(p.size || '–')}</h3></div><div class="card"><small>Use</small><h3 class="g">${esc(p.dose.replace(/ \(.*\)$/, ''))}</h3></div><div class="card"><small>Left</small><h3 class="g">${left === null ? '–' : left + ' ml'}</h3></div></div>`
+   + (steps || p.head ? `<div class="card lit"><small class="g">How to use</small>${p.head ? `<h3 style="margin-top:8px;font-size:15px">${esc(p.head)}</h3>` : ''}${steps}${p.head2 ? `<h3 style="margin-top:12px;font-size:15px">${esc(p.head2)}</h3><p style="margin-top:3px">${esc(p.note2)}</p>` : ''}</div>` : '')
+   + block('Good to know', p.tip) + block('Why you use it', p.why) + block('How it works', p.works)
+   + (left === null ? '' : `<button class="ghost" data-act="newbottle" data-arg="${p.id}">I opened a new bottle</button>`)
+   + `<button class="ghost" data-go="edit" data-arg="${p.id}">Edit this product</button>`;
+ },
+
+ check(date) {
+  const items = due(st, date);
+  const n = items.filter(i => draft[i.p.id] > 0).length;
+  const next = due(st, addDays(date, 1), date);
+  return back('Night check-in') + `<small>${fmt(date, {weekday:'long', day:'numeric', month:'long'})}</small><h1>How did<br><i>${date === today() ? 'today' : 'that day'} go?</i></h1>`
+   + (items.length ? items.map(i => i.p.role === 'night'
+       ? `<div class="card lit"><div class="row"><div class="grow"><h3>${esc(i.p.name)}</h3><small>How much did you use?</small></div>${thumb(i.p)}</div><div class="chips">${[[1,'Full dropper'],[.5,'Half'],[0,'Skipped']].map(([v,t]) => `<span class="${draft[i.p.id] === v ? 'on' : ''}" data-act="dose" data-arg="${i.p.id}" data-v="${v}">${t}</span>`).join('')}</div></div>`
+       : `<div class="card row tap" data-act="toggle" data-arg="${i.p.id}">${thumb(i.p)}<div class="grow"><h3>${esc(i.p.name)}</h3><small>${esc(i.amount)}</small></div><div class="tick ${draft[i.p.id] > 0 ? 'on' : ''}">${draft[i.p.id] > 0 ? '✓' : ''}</div></div>`).join('')
+     + `<small style="margin:4px 0 4px;text-align:center">${n} of ${items.length} done</small>` : '<div class="card"><p>Nothing was planned for this day.</p></div>')
+   + `<div class="card"><small>Next day · ${fmt(addDays(date, 1), {weekday:'long'})}</small><h3 style="margin-top:4px">${next.map(i => esc(i.p.name)).join(' · ') || 'Nothing planned'}</h3></div>`
+   + (items.length ? `<button class="btn" data-act="savecheck" data-arg="${date}">Save</button>` : '');
+ },
+
+ plan() {
+  const d = today() < st.start ? st.start : today();
+  const monday = addDays(d, -((weekday(d) + 6) % 7));
+  const week = Math.floor(daysBetween(addDays(st.start, -((weekday(st.start) + 6) % 7)), monday) / 7) + 1;
+  return `<small>Week ${week}</small><h1>Your <i>week.</i></h1>` + [0,1,2,3,4,5,6].map(n => {
+    const x = addDays(monday, n), wash = WASH_DAYS.includes(weekday(x)), items = due(st, x, today());
+    const w = items.find(i => i.p.role === 'wash');
+    const title = w ? w.p.name : weekday(x) === 0 ? 'Rest day' : 'No wash';
+    const rest = items.filter(i => i !== w).map(i => i.p.role === 'styling' ? i.amount : i.p.role === 'night' ? `${i.p.name} ${clock(st.night)}` : i.p.name).join(' · ');
+    return `<div class="day ${wash ? 'w' : ''}"><i></i><div class="${x === today() ? 'tap' : ''}" style="${x === today() ? 'background:#e0bd7818' : ''}"><small>${fmt(x, {weekday:'short', day:'numeric', month:'long'})}${x === today() ? ' · Today' : ''}</small><h3 class="${wash ? 'g' : ''}">${esc(title)}</h3><p style="font-size:12px">${esc(rest || 'Starts ' + fmt(st.start, {day:'numeric', month:'long'}))}</p></div></div>`;
+  }).join('');
+ },
+
+ history() {
+  const t = today(), s = stats(st, t);
+  const m = month || (t < st.start ? st.start : t).slice(0, 7);
+  const first = m + '-01', offset = (weekday(first) + 6) % 7;
+  const [y, mo] = m.split('-').map(Number), len = new Date(y, mo, 0).getDate();
+  const cells = Array.from({length: len}, (_, n) => {
+    const d = `${m}-${String(n + 1).padStart(2, '0')}`, sc = d <= t ? score(st, d) : null;
+    const cls = sc === 1 ? 'd' : sc > 0 ? 'h' : (d < st.start ? 'off' : '');
+    return `<span class="${cls} ${d === t ? 't' : ''}" ${d <= t && d >= st.start ? `data-go="check" data-arg="${d}"` : ''}>${n + 1}</span>`;
+  }).join('');
+  const bottles = st.products.filter(p => !p.removed && p.ml && p.amt).sort((a, b) => (b.role === 'night') - (a.role === 'night'));
+  return `<small>Your progress</small><h1>Steady <i>wins.</i></h1>`
+   + `<div class="card lit"><div class="row"><div><h1 style="margin:0;font-size:52px" class="g">${s.days}</h1><small>days on routine</small></div><div style="text-align:right"><h2>${s.percent}%</h2><small>completed</small></div></div><div class="bar"><i style="width:${s.percent}%"></i></div></div>`
+   + `<div class="grid">${st.products.filter(p => p.role === 'wash' && !p.removed).map(p => `<div class="card"><div class="num" style="text-align:center;max-width:none">${s.washes[p.id] || 0}</div><small>${esc(p.name)} washes</small></div>`).join('')}</div>`
+   + bottles.filter(p => p.role === 'night').map(p => { const u = used(st, p), left = Math.max(0, Math.round((p.ml - u) * 10) / 10); return `<div class="card"><div class="row"><h3>${esc(p.name)} left</h3><span class="num">${left} ml</span></div><small>${u} ml used${p.role === 'night' ? ` · about ${Math.round(u * 20)} drops` : ' · estimate'}</small><div class="bar"><i style="width:${Math.min(100, u / p.ml * 100)}%"></i></div></div>`; }).join('')
+   + `<div class="card"><div class="row"><span class="g" data-act="month" data-v="-1" style="padding:4px 16px 4px 0;font-size:20px">‹</span><h3>${fmt(first, {month:'long', year:'numeric'})}</h3><span class="g" data-act="month" data-v="1" style="padding:4px 0 4px 16px;font-size:20px">›</span></div><div class="month">${['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d => `<em>${d}</em>`).join('')}${'<span class="off"></span>'.repeat(offset)}${cells}</div><p style="margin-top:8px;font-size:11px;text-align:center">Tap a day to fill it in or fix it</p></div>`
+   + `<h2 style="margin:14px 0 8px">Hair photos</h2>` + hairPhotos()
+   + bottles.filter(p => p.role !== 'night').map(p => { const u = used(st, p), left = Math.max(0, Math.round((p.ml - u) * 10) / 10); return `<div class="card"><div class="row"><h3>${esc(p.name)} left</h3><span class="num">${left} ml</span></div><small>${u} ml used${p.role === 'night' ? ` · about ${Math.round(u * 20)} drops` : ' · estimate'}</small><div class="bar"><i style="width:${Math.min(100, u / p.ml * 100)}%"></i></div></div>`; }).join('');
+ },
+
+ settings() {
+  const list = st.products.filter(p => p.cat === cat && !p.removed);
+  const time = (k, t, sub, type) => `<div class="card row"><div><h3>${t}</h3><small>${sub}</small></div><input type="${type || 'time'}" data-set="${k}" value="${st[k]}"></div>`;
+  return `<h1>Settings</h1><button class="btn" data-go="photos" style="margin-bottom:14px">Weekly hair photos</button><small style="margin-bottom:6px">My products · swipe or tap</small>${seg()}<div id="swipe">`
+   + (list.length ? `<div class="grid">${list.map(p => `<div class="card tap" data-go="product" data-arg="${p.id}">${art(p, 84)}<h3 style="font-size:13px">${esc(p.name)}</h3><small><span data-go="edit" data-arg="${p.id}">Edit</span> · <span data-act="remove" data-arg="${p.id}">Remove</span></small></div>`).join('')}</div>`
+     : `<div class="card" style="text-align:center;padding:50px 20px"><h2>No ${cat === 'skin' ? 'skin' : 'hair'} products yet</h2><p style="margin-top:8px">Add your first one when you are ready.</p></div>`)
+   + `<button class="ghost" data-act="add">+ Add ${cat === 'skin' ? 'skin' : 'hair'} product</button></div>`
+   + time('morning', 'Morning', 'What to use today') + time('night', 'Night', 'Serum and check-in') + time('start', 'Starts', 'Day 1', 'date')
+   + `<div class="card row tap" data-act="notif"><div><h3>Notifications</h3><small>${st.notif ? 'On' : 'Off'}</small></div><div class="sw ${st.notif ? 'on' : ''}"></div></div>`
+   + `<div class="card"><h3>Backup</h3><p style="margin:4px 0 6px">Everything stays on this phone. The app has no internet access. Save a backup file before changing phones.</p><button class="ghost" data-act="backup">Save backup file</button><button class="ghost" data-act="restore">Restore from backup</button></div>`;
+ },
+
+ add() { return picker(); },
+ edit() { return details(); },
+
+ photos() {
+  return back('Hair photos') + `<h1>This <i>week.</i></h1><div class="card lit"><small class="g">For a fair comparison</small><p style="margin-top:5px">Clean, fully dry hair with no product. Saturday morning, before the spray. Same spot, light and distance every week.</p></div>` + hairPhotos();
+ }
+};
+function hairPhotos() {
+  const t = today(), week = addDays(t, -((weekday(t) + 1) % 7)); // weeks run Saturday to Friday
+  const weeks = Object.keys(st.shots).filter(w => Object.keys(st.shots[w]).length).sort();
+  const cur = st.shots[week] || {};
+  const angles = [['front','Front'],['left','Left side'],['right','Right side'],['back','Back'],['top','Top'],['crown','Crown']];
+  const shot = ([k, n]) => `<div class="shot tap" data-act="shot" data-arg="${week}|${k}">${cur[k] ? `<img src="${photoDir}/${esc(cur[k])}">` : '+'}<b>${n}</b></div>`;
+  const pic = w => st.shots[w] && st.shots[w][angle] ? `<img src="${photoDir}/${esc(st.shots[w][angle])}">` : '–';
+  const compare = weeks.length ? `<h2 style="margin:14px 0 8px">Compare</h2><div class="chips" style="flex-wrap:wrap;margin:0 0 10px">${angles.map(([k, n]) => `<span style="flex:1 0 30%" class="${angle === k ? 'on' : ''}" data-act="angle" data-arg="${k}">${n}</span>`).join('')}</div><div class="grid"><div class="shot">${pic(weeks[0])}<b>First · ${fmt(weeks[0], {day:'numeric', month:'short'})}</b></div><div class="shot">${pic(weeks[weeks.length - 1])}<b>Latest · ${fmt(weeks[weeks.length - 1], {day:'numeric', month:'short'})}</b></div></div>` : '';
+  return `<small style="margin-bottom:8px">Week of ${fmt(week, {day:'numeric', month:'long'})} · ${Object.keys(cur).length} of 6</small><div class="three">${angles.map(shot).join('')}</div>` + compare;
+}
+
+const HAIR_PICS = HAIR, SKIN_PICS = SKIN;
+function picker() {
+  const list = form.cat === 'skin' ? SKIN_PICS : HAIR_PICS;
+  return back(form.id ? 'Change picture' : 'New product') + `<h2 style="margin-bottom:10px">Choose a picture</h2><button class="ghost" data-act="ownphoto">📷 Use my own photo</button>`
+   + `<div class="pics">${list.map(([shape, color, n], i) => `<div class="${!form.photo && form.shape === shape && form.color === color ? 'on' : ''}" data-act="pic" data-arg="${i}">${pack(shape, color)}${n}</div>`).join('')}</div><button class="btn" data-act="next">Next: name and amount</button>`;
+}
+function details() {
+  const f = (k, label, extra) => `<label><small>${label}</small><input data-f="${k}" value="${esc(form[k])}" ${extra || ''}></label>`;
+  const area = (k, label, v) => `<label><small>${label}</small><textarea data-f="${k}" rows="4">${esc(v)}</textarea></label>`;
+  const roles = form.cat === 'skin' ? [['morning','Every morning'],['night','Every night']] : [['wash','Shampoo, takes turns on wash days'],['styling','Mornings, Monday to Saturday'],['night','Every night']];
+  return back(form.id ? 'Edit product' : 'New product') + `<div class="row card tap" data-go="add">${thumb(form)}<div class="grow"><h3>Picture</h3><small>Tap to change</small></div><span class="g">›</span></div>`
+   + f('name', 'Name') + f('company', 'Company') + f('ml', 'Total size in ml', 'type="number" inputmode="decimal"') + f('dose', 'How much each time (for example 3–5 ml)')
+   + f('amt', 'About how many ml each time', 'type="number" step="0.1" inputmode="decimal"')
+   + `<label><small>When do you use it</small><select data-f="role">${roles.map(([v, n]) => `<option value="${v}" ${form.role === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`
+   + area('steps', 'How to use, one step per line', (form.steps || []).join('\n')) + area('why', 'Why you use it', form.why || '')
+   + `<button class="btn" data-act="saveproduct">Save product</button>`;
+}
+
+const ICON = {today:'M3 11l9-8 9 8v10h-6v-6H9v6H3z', plan:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4', history:'M4 20V10M10 20V4M16 20v-7M22 20H2', settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'};
+const main = document.querySelector('main'), nav = document.querySelector('nav');
+function render(still) {
+  const [name, arg] = stack[stack.length - 1];
+  main.className = still ? 'still' : '';
+  main.innerHTML = screens[name](arg);
+  const tab = stack[0][0];
+  nav.innerHTML = Object.entries(ICON).map(([n, d]) => `<span class="${n === tab ? 'on' : ''}" data-tab="${n}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${d}"/></svg>${n[0].toUpperCase() + n.slice(1)}</span>`).join('');
+  if (!still) scrollTo(0, 0);
+}
+function go(name, arg) {
+  if (name === 'check') draft = Object.assign({}, st.log[arg]);
+  if (name === 'edit' && arg) form = Object.assign({}, byId(arg));
+  if (name === 'edit') arg = null;
+  stack.push([name, arg]); render();
+}
+window.back = () => { if (stack.length < 2) return false; stack.pop(); render(); return true; };
+window.open_ = screen => { stack = [['today']]; if (screen === 'check' && today() >= st.start) go('check', today()); else render(); };
+
+const acts = {
+  morning() { const d = today(), log = st.log[d] = st.log[d] || {}; for (const i of due(st, d)) if (i.p.role !== 'night') log[i.p.id] = 1; save(); render(true); },
+  toggle(id) { draft[id] = draft[id] > 0 ? 0 : 1; render(true); },
+  dose(id, v) { draft[id] = +v; render(true); },
+  savecheck(date) { st.log[date] = draft; save(); window.back(); },
+  newbottle(id) { if (confirm('Start counting a new full bottle from today?')) { byId(id).openedOn = today(); save(); render(true); } },
+  remove(id) { if (confirm(`Remove ${byId(id).name}? Past history stays.`)) { byId(id).removed = true; save(); render(true); } },
+  add() { form = {cat, role: cat === 'skin' ? 'morning' : 'styling', shape: cat === 'skin' ? 'pump' : 'bottle', color: cat === 'skin' ? '#8fc4c0' : '#4f9b7c', name: '', company: '', ml: '', dose: '', amt: ''}; go('add'); },
+  pic(i) { const [shape, color] = (form.cat === 'skin' ? SKIN_PICS : HAIR_PICS)[i]; Object.assign(form, {shape, color, photo: null, builtin: null}); render(true); },
+  ownphoto() { if (A) A.pickPhoto('product'); },
+  next() { if (stack.length > 1 && stack[stack.length - 2][0] === 'edit') window.back(); else { stack.pop(); go('edit'); } },
+  saveproduct() {
+    if (!form.name.trim()) return alert('Give the product a name.');
+    const p = Object.assign(form, {name: form.name.trim(), dose: form.dose.trim() || 'as needed', ml: +form.ml || 0, amt: +form.amt || 0});
+    p.size = p.ml ? p.ml + ' ml' : '';
+    if (p.id) st.products[st.products.findIndex(x => x.id === p.id)] = p;
+    else st.products.push(Object.assign(p, {id: 'p' + Date.now()}));
+    save(); cat = p.cat; stack = [['settings']]; render();
+  },
+  notif() { st.notif = !st.notif; save(); if (st.notif && A) A.askNotify(); render(true); },
+  month(_, v) { const base = month || (today() < st.start ? st.start : today()).slice(0, 7); const [y, m] = base.split('-').map(Number); month = key(new Date(y, m - 1 + +v, 1, 12)).slice(0, 7); render(true); },
+  shot(tag) { if (A) A.pickPhoto(tag); },
+  angle(k) { angle = k; render(true); },
+  backup() { if (A) A.backup(); },
+  restore() { if (A && confirm('Replace everything in the app with the backup file?')) A.restore(); }
+};
+
+// the camera can restart the app on some phones, so Java queues the result and we collect it
+window.drain = () => {
+  const r = A && A.takePhoto();
+  if (!r) return;
+  const [tag, file] = [r.slice(0, r.lastIndexOf('|')), r.slice(r.lastIndexOf('|') + 1)];
+  if (tag === 'product') {
+    if (!form) return;
+    form.photo = file; form.builtin = null;
+    if (stack[stack.length - 1][0] === 'add') return acts.next();
+  } else { const [week, k] = tag.split('|'); (st.shots[week] = st.shots[week] || {})[k] = file; save(); }
+  render(true);
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-back],[data-tab],[data-cat],[data-act],[data-go]');
+  if (!el) return;
+  const d = el.dataset;
+  if ('back' in d) window.back();
+  else if (d.tab) { stack = [[d.tab]]; month = null; render(); }
+  else if (d.cat) switchCat(d.cat);
+  else if (d.act) acts[d.act](d.arg, d.v);
+  else go(d.go, d.arg);
+});
+function switchCat(c) {
+  if (c === cat) return;
+  const el = document.querySelector('.seg');
+  cat = c; el.classList.toggle('r', c === 'skin');        // slide first, then redraw
+  setTimeout(() => render(true), 300);
+}
+let sx = 0, sy = 0;
+document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (e.target.closest('#swipe') && Math.abs(dx) > 70 && Math.abs(dy) < 50) switchCat(dx < 0 ? 'skin' : 'hair');
+});
+document.addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.f) form[d.f] = d.f === 'steps' ? e.target.value.split('\n').filter(x => x.trim()) : e.target.value;
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset.set;
+  if (k && e.target.value) { st[k] = e.target.value; save(); render(true); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && stack.length === 1) { render(true); save(); } });
+save(); render(); drain();
+</script></body></html>

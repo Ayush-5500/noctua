@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_bg" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NOCTUA"
+        android:textColor="#91A69A" android:textSize="10sp" android:letterSpacing="0.3" />
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#E0BD78" android:textSize="20sp" android:fontFamily="serif" android:textStyle="bold" android:maxLines="1" />
+    <TextView android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#EFE8D8" android:textSize="13sp" android:lineSpacingExtra="2dp" android:layout_marginTop="4dp" />
+</LinearLayout>

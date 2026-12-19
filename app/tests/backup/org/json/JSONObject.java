@@ -1,0 +1,1 @@
+package org.json; public class JSONObject { String s; public JSONObject(String s){ if(!s.trim().startsWith("{")) throw new RuntimeException("bad"); this.s=s; } public Object getJSONArray(String k){ return need(k); } public Object getJSONObject(String k){ return need(k); } Object need(String k){ if(!s.contains("\""+k+"\"")) throw new RuntimeException(k); return k; } }

@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#060E0A</color>
+    <style name="Noctua" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">#0C1B15</item>
+        <item name="android:navigationBarColor">#060E0A</item>
+        <item name="android:colorAccent">#E0BD78</item>
+    </style>
+</resources>

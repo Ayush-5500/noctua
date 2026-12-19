@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>Nocta render</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:860px;background:#050807;font-family:'Segoe UI',sans-serif;color:#eee7d6;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding-top:28px}
+figcaption{text-align:center;margin-top:14px;font-size:13px;letter-spacing:3px;color:#8fa398;text-transform:uppercase}
+.p{width:352px;height:760px;border-radius:48px;border:8px solid #1b201e;outline:1px solid #3a423e;overflow:hidden;position:relative;padding:28px 22px;background:radial-gradient(90% 45% at 90% 0,#2d3f2a 0,transparent 70%),linear-gradient(#0c1a14,#07100c)}
+h1{font:700 40px/1 Georgia,serif;letter-spacing:-1px;margin:14px 0 16px}h1 i,.g{color:#dcb873}
+h3{font:700 18px Georgia,serif}
+small{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#93a79b}
+.row{display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;background:#ffffff0a;border-radius:30px;padding:4px;font-size:12px;margin-top:14px}
+.seg span{flex:1;text-align:center;padding:7px;border-radius:30px}.seg .on{background:#dcb873;color:#14210f;font-weight:600}
+.hero{height:262px;border-radius:154px 154px 22px 22px;border:1px solid #dcb87355;background:radial-gradient(60% 50% at 50% 35%,#dcb87333,transparent),linear-gradient(#1c3a2c,#10241b);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px;margin-bottom:12px;box-shadow:0 20px 40px #0008}
+.cap{width:30px;height:24px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#a98440,#f0d59a,#9a7636)}
+.bt{width:70px;height:118px;border-radius:20px 20px 14px 14px;background:linear-gradient(90deg,#2f4a3a,#9fbd9f 35%,#547560 70%,#24392c);margin-bottom:6px;display:flex;align-items:center;justify-content:center}
+.bt em{background:#eee7d6;color:#16291f;font:700 9px Georgia;letter-spacing:2px;padding:12px 4px;width:100%;text-align:center}
+.floor{width:120px;height:8px;border-radius:50%;background:#0009;filter:blur(4px);margin-bottom:10px}
+.hero b{font:700 24px Georgia,serif}
+.card{background:#ffffff09;border:1px solid #ffffff14;border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.num{font:700 26px Georgia,serif;color:#dcb873}
+.btn{background:linear-gradient(100deg,#c29a52,#f0d9a2);color:#1a1608;text-align:center;border-radius:40px;padding:14px;font-weight:600;font-size:14px;box-shadow:0 8px 28px #dcb87340}
+.nav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:14px 0 18px;font-size:11px;background:#0a140fee;border-top:1px solid #ffffff12;color:#6f8379;text-align:center}
+.nav i{display:block;width:18px;height:3px;border-radius:3px;margin:0 auto 7px}.nav .on{color:#dcb873}.nav .on i{background:#dcb873}
+.ring{width:190px;height:190px;border-radius:50%;margin:4px auto 16px;background:conic-gradient(#dcb873 0 72%,#ffffff12 0);display:flex;align-items:center;justify-content:center}
+.ring div{width:166px;height:166px;border-radius:50%;background:#0b1712;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:700 46px Georgia}
+.two{display:flex;gap:10px}.two .card{flex:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;font-size:11px;text-align:center}
+.days span{padding:7px 0;border-radius:10px;background:#ffffff0a}.days .d{background:#dcb873;color:#14210f}.days .h{background:#dcb87355}
+.tick{width:30px;height:30px;border-radius:50%;border:1.5px solid #dcb87377;display:flex;align-items:center;justify-content:center}.tick.on{background:#dcb873;color:#14210f}
+.pick{display:flex;gap:8px;margin-top:12px;font-size:12px}.pick span{flex:1;text-align:center;border:1px solid #ffffff22;border-radius:14px;padding:10px 0}.pick .on{border-color:#dcb873;background:#dcb87326;color:#f0d9a2}
+</style>
+
+<figure><div class="p">
+<div class="row"><small>Mon · 21 December</small><small class="g">Day 1</small></div>
+<div class="seg"><span class="on">Hair care</span><span>Skincare</span></div>
+<h1>Wash day,<br><i>done right.</i></h1>
+<div class="hero"><div class="cap"></div><div class="bt"><em>BARE</em></div><div class="floor"></div><b>Anti Hair Fall</b><small>3–5 ml · massage 1–2 min</small></div>
+<div class="card row"><div><h3>Sea salt spray</h3><small>Damp lengths</small></div><div class="num">4–5</div></div>
+<div class="card row"><div><h3>Growth serum</h3><small>Tonight · 9 PM</small></div><div class="num">1 ml</div></div>
+<div class="btn">Mark morning done</div>
+<div class="nav"><span class="on"><i></i>Today</span><span><i></i>Plan</span><span><i></i>History</span><span><i></i>Settings</span></div>
+</div><figcaption>Today</figcaption></figure>
+
+<figure><div class="p">
+<small>Night check-in · 9:00 PM</small>
+<h1>How did<br><i>today go?</i></h1>
+<div class="card row"><div><h3>Anti Hair Fall</h3><small>3–5 ml</small></div><div class="tick on">✓</div></div>
+<div class="card row"><div><h3>Sea salt spray</h3><small>4–5 sprays</small></div><div class="tick on">✓</div></div>
+<div class="card" style="border-color:#dcb87355"><div class="row"><div><h3>Growth serum</h3><small>How much did you use?</small></div><div class="tick"></div></div>
+<div class="pick"><span class="on">Full dropper</span><span>Half</span><span>Skipped</span></div></div>
+<div class="card"><small>Tomorrow · Tuesday</small><h3 style="margin-top:6px">No wash · 3 sprays</h3></div>
+<div class="btn" style="margin-top:22px">Save tonight</div>
+<div class="nav"><span class="on"><i></i>Today</span><span><i></i>Plan</span><span><i></i>History</span><span><i></i>Settings</span></div>
+</div><figcaption>Attendance</figcaption></figure>
+
+<figure><div class="p">
+<small>Your progress · example after 18 days</small>
+<h1>Steady<br><i>wins.</i></h1>
+<div class="ring"><div><b>72%</b><small>completed</small></div></div>
+<div class="two"><div class="card"><div class="num">4</div><small>Anti Hair Fall washes</small></div><div class="card"><div class="num">4</div><small>Anti-Dandruff washes</small></div></div>
+<div class="card"><div class="row"><h3>Serum left</h3><div class="num">13 ml</div></div><small>17 ml used · about 340 drops</small></div>
+<div class="card"><h3>December</h3><div class="days"><span class="d">21</span><span class="d">22</span><span class="h">23</span><span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="h">27</span><span class="d">28</span><span class="d">29</span><span>30</span><span>31</span><span>1</span><span>2</span><span>3</span></div></div>
+<div class="nav"><span><i></i>Today</span><span><i></i>Plan</span><span class="on"><i></i>History</span><span><i></i>Settings</span></div>
+</div><figcaption>Tracker</figcaption></figure>
+</html>
