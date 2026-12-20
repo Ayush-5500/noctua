@@ -1,6 +1,6 @@
 # Noctua: instructions for an AI coding assistant
 
-You are continuing **Noctua**, an offline Android hair care routine app (latest version 1.1, versionCode 2). The owner is not a programmer: explain in plain words, decide small things yourself, and ask only about real choices.
+You are continuing **Noctua**, an offline Android hair care routine app (latest version 1.3, versionCode 4). The owner is not a programmer: explain in plain words, decide small things yourself, and ask only about real choices.
 
 Read this file, then `README.md`, then `docs/PROMPTS.md` (everything the owner asked for, edited for clarity).
 

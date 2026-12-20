@@ -9,6 +9,49 @@ const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / DAY);
 
 const hair = (st, role) => st.products.filter(p => p.cat === 'hair' && p.role === role && !p.removed);
 
+const washDays = st => st.washDays || WASH_DAYS;
+const mondayOf = s => addDays(s, -((weekday(s) + 6) % 7));
+// Week A (0) is the week the routine starts, week B (1) the one after, and so on.
+const weekAB = (st, date) => Math.abs(Math.round(daysBetween(mondayOf(st.start), mondayOf(date)) / 7)) % 2;
+
+// The automatic plan for a weekday, as product ids. 'wash' means "the shampoo whose turn it is".
+function autoDay(st, wd) {
+  const out = washDays(st).includes(wd) ? ['wash'] : [];
+  if (wd !== 0) out.push(...hair(st, 'styling').map(p => p.id));
+  out.push(...hair(st, 'night').map(p => p.id), ...st.products.filter(p => p.cat === 'skin' && !p.removed).map(p => p.id));
+  return out;
+}
+
+// What the plan says for a date: a frozen past day, then a one-off change, then the weekly plan.
+// Entries in the own weekly plan may end in @0 or @1: only in week A or week B.
+function planned(st, date) {
+  const fixed = (st.past && st.past[date]) || (st.days && st.days[date]);
+  if (fixed) return fixed;
+  if (st.mode !== 'own') return autoDay(st, weekday(date));
+  return ((st.week && st.week[weekday(date)]) || []).map(e => e.split('@'))
+    .filter(([, w]) => w === undefined || +w === weekAB(st, date)).map(([id]) => id);
+}
+
+// Keep finished days as they were, so changing the plan never rewrites history. Call before any change.
+function freeze(st, today) {
+  st.past = st.past || {};
+  for (let d = st.start; d < today; d = addDays(d, 1)) if (!st.past[d]) st.past[d] = planned(st, d);
+}
+
+// A head bath on a day without one: up to Saturday, wash days become every other day from today.
+// Returns what the changed dates held before, for undo.
+function moveWashes(st, today) {
+  const washes = st.products.filter(p => p.role === 'wash').map(p => p.id);
+  const end = addDays(today, 6 - weekday(today)), before = {};
+  st.days = st.days || {};
+  for (let n = 1, d = addDays(today, 1); d <= end; n++, d = addDays(d, 1)) {
+    const rest = planned(st, d).filter(id => id !== 'wash' && !washes.includes(id));
+    before[d] = st.days[d] || null;
+    st.days[d] = n % 2 ? rest : ['wash', ...rest];
+  }
+  return before;
+}
+
 // Shampoos take turns. The next one is the one after the last you actually used,
 // so a missed wash day never skips a bottle.
 function nextWash(st, date, assumeFrom) {
@@ -29,24 +72,28 @@ function nextWash(st, date, assumeFrom) {
   };
   let next = last ? after(last) : list[0];
   // for days ahead, assume the unlogged wash days in between get done
-  if (assumeFrom) for (let d = assumeFrom; d < date; d = addDays(d, 1))
-    if (WASH_DAYS.includes(weekday(d)) && !(st.log[d] && all.some(id => st.log[d][id] > 0))) next = after(next.id);
+  if (assumeFrom) for (let d = assumeFrom; d < date; d = addDays(d, 1)) {
+    if (st.log[d] && all.some(id => st.log[d][id] > 0)) continue;
+    for (const id of planned(st, d)) {
+      if (id === 'wash') next = after(next.id);
+      else if (all.includes(id)) next = after(id);
+    }
+  }
   return next;
 }
 
 // What is due on a date: [{p, amount}]
 function due(st, date, assumeFrom) {
-  const wd = weekday(date), wash = WASH_DAYS.includes(wd), out = [];
-  if (date < st.start) return out;
-  if (wash) {
-    const done = st.log[date] && hair(st, 'wash').find(p => st.log[date][p.id] > 0);
-    const p = done || nextWash(st, date, assumeFrom);
-    if (p) out.push({ p, amount: p.dose });
+  const list = [], frozen = st.past && st.past[date];
+  if (date < st.start) return list;
+  for (const id of planned(st, date)) {
+    const p = id === 'wash'
+      ? (st.log[date] && hair(st, 'wash').find(x => st.log[date][x.id] > 0)) || nextWash(st, date, assumeFrom)
+      : st.products.find(x => x.id === id && (frozen || !x.removed));
+    if (p && !list.includes(p)) list.push(p);
   }
-  if (wd !== 0) for (const p of hair(st, 'styling')) out.push({ p, amount: wash ? p.dose : (p.dryDose || p.dose) });
-  for (const p of hair(st, 'night')) out.push({ p, amount: p.dose });
-  for (const p of st.products) if (p.cat === 'skin' && !p.removed) out.push({ p, amount: p.dose });
-  return out;
+  const wash = list.some(p => p.role === 'wash');
+  return list.map(p => ({ p, amount: p.role === 'styling' && !wash ? (p.dryDose || p.dose) : p.dose }));
 }
 
 // share of a day's items that were done (a half dose counts half); null when nothing was due
@@ -80,22 +127,20 @@ function low(st) {
   return st.products.filter(p => !p.removed && p.amt > 0 && p.ml > 0 && p.ml - used(st, p) <= p.amt * (p.role === 'wash' ? 3 : 7));
 }
 
-// Notification wording: only what to use and how much.
+// Notification wording: only what to use and how much. One entry per date, so changed days are right.
+// shortcut: 120 days ahead; opening the app refills it.
 function notices(st, today) {
   const line = i => `${i.p.name}: ${i.amount}`;
   const morning = {}, night = {};
-  const washP = nextWash(st, st.log[today] ? addDays(today, 1) : today);
-  for (let wd = 0; wd < 7; wd++) {
-    const wash = WASH_DAYS.includes(wd), m = [];
-    if (wash && washP) m.push(line({ p: washP, amount: washP.dose }));
-    for (const p of st.products.filter(x => x.cat === 'skin' && x.role === 'morning' && !x.removed)) m.push(line({ p, amount: p.dose }));
-    if (wd !== 0) for (const p of hair(st, 'styling')) m.push(line({ p, amount: wash ? p.dose : (p.dryDose || p.dose) }));
-    const running = low(st).map(p => p.name).join(', ');
+  const running = low(st).map(p => p.name).join(', ');
+  for (let n = 0, d = today < st.start ? st.start : today; n < 120; n++, d = addDays(d, 1)) {
+    const items = due(st, d), am = items.filter(i => i.p.role !== 'night');
+    const m = am.map(line), wash = am.some(i => i.p.role === 'wash');
     if (running) m.push('Running low: ' + running);
-    morning[wd] = [wash ? 'Wash day' : wd === 0 ? 'Rest day' : 'No wash today', m.join('\n') || 'No wash, no spray.'];
-    night[wd] = ['Tonight · check in', hair(st, 'night').concat(st.products.filter(x => x.cat === 'skin' && x.role === 'night' && !x.removed)).map(p => line({ p, amount: p.dose })).join('\n') || 'Mark what you did today.'];
+    morning[d] = [wash ? 'Wash day' : weekday(d) === 0 ? 'Rest day' : 'No wash today', m.join('\n') || 'No wash, no spray.'];
+    night[d] = ['Tonight · check in', items.filter(i => i.p.role === 'night').map(line).join('\n') || 'Mark what you did today.'];
   }
-  return { start: st.start, on: st.notif, morningAt: st.morning, nightAt: st.night, morning, night };
+  return { start: st.start, on: st.notif, morningOn: st.morningOn !== false, nightOn: st.nightOn !== false, morningAt: st.morning, nightAt: st.night, morning, night };
 }
 
-if (typeof module !== 'undefined') module.exports = { key, addDays, weekday, nextWash, due, score, stats, used, low, notices };
+if (typeof module !== 'undefined') module.exports = { key, addDays, weekday, nextWash, due, score, stats, used, low, notices, planned, autoDay, freeze, weekAB, mondayOf, moveWashes };

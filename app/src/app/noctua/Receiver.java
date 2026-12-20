@@ -46,7 +46,7 @@ public class Receiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getBroadcast(c, code, new Intent(c, Receiver.class).setAction(action),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         am.cancel(pi);
-        if (!n.optBoolean("on", true)) return;
+        if (!n.optBoolean("on", true) || !n.optBoolean(code == 1 ? "morningOn" : "nightOn", true)) return;
         String[] t = hhmm.split(":");
         Calendar at = Calendar.getInstance();
         at.set(Calendar.HOUR_OF_DAY, Integer.parseInt(t[0]));
@@ -66,7 +66,8 @@ public class Receiver extends BroadcastReceiver {
         Calendar now = Calendar.getInstance();
         if (n == null || !n.optBoolean("on", true) || day(now).compareTo(n.optString("start")) < 0) return;
         JSONObject week = n.optJSONObject(night ? "night" : "morning");
-        JSONArray text = week == null ? null : week.optJSONArray(String.valueOf(now.get(Calendar.DAY_OF_WEEK) - 1));
+        JSONArray text = week == null ? null : week.optJSONArray(day(now));
+        if (text == null && week != null) text = week.optJSONArray(String.valueOf(now.get(Calendar.DAY_OF_WEEK) - 1));   // saved by 1.1
         if (text == null) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         String channel = night ? "night" : "morning";

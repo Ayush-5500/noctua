@@ -55,3 +55,11 @@ The owner's requests in order, rewritten for clarity. The substance is unchanged
 **21.** Put the whole project into one zip, ready for GitHub but not uploaded: a README, screenshots, all the code, every version including the trial, the guide and the requests. Rename the folder to Noctua app and keep the signing key private. Anyone should be able to install the APK or rebuild it, with or without an AI assistant.
 
 **22.** Rewrite my requests in a more refined style.
+
+## Version 1.2
+
+**23.** Make the app open and move between screens with slow, smooth transitions. Give the bottom bar an iPhone-style glass effect that follows my finger when I hold and slide. Let me control my own plan: keep the current automatic one as one option, and add my own as another, which repeats every week and lets products take turns from one week to the next. Add more settings, and make the whole app glassy and more luxurious. Show me a rendering and begin.
+
+## Version 1.3
+
+**24.** Design a different opening page; the rest looks smooth. Keep the Plan page for viewing only, and put the two planning options and any editing in Settings. If I take a head bath on a rest day, adjust the schedule so it does not get muddled.

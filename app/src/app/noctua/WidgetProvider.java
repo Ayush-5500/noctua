@@ -34,7 +34,8 @@ public class WidgetProvider extends AppWidgetProvider {
             } else {
                 night = now.get(Calendar.HOUR_OF_DAY) >= 17;
                 JSONObject week = n.optJSONObject(night ? "night" : "morning");
-                JSONArray text = week == null ? null : week.optJSONArray(String.valueOf(now.get(Calendar.DAY_OF_WEEK) - 1));
+                JSONArray text = week == null ? null : week.optJSONArray(Receiver.day(now));
+                if (text == null && week != null) text = week.optJSONArray(String.valueOf(now.get(Calendar.DAY_OF_WEEK) - 1));   // saved by 1.1
                 if (text != null) {
                     title = night ? "Tonight" : text.optString(0);
                     body = text.optString(1);
