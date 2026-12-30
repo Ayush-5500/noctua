@@ -6,8 +6,8 @@
 param(
   [Parameter(Mandatory=$true)][string]$KeyStore,
   [Parameter(Mandatory=$true)][string]$KsPass,
-  [int]$VersionCode = 4,
-  [string]$VersionName = "1.3",
+  [int]$VersionCode = 5,
+  [string]$VersionName = "1.4",
   [string]$Sdk = "$env:USERPROFILE\Android\Sdk",
   [string]$Jdk = "C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot\bin"
 )

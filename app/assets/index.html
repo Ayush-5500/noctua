@@ -40,7 +40,7 @@ img.ph{object-fit:cover;border-radius:14px;border:1px solid #e0bd7840}
 .month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;margin-top:8px}.month em{font-style:normal;font-size:9px;letter-spacing:1px;color:#91a69a}.month span{height:32px;line-height:32px;border-radius:10px;background:#ffffff0a}.month .d{background:#e0bd78;color:#14210f;font-weight:700}.month .h{background:#e0bd7850}.month .off{background:none;color:#5d7066}.month .t{outline:1.5px solid #f3dca8;outline-offset:-1px}
 .day{display:flex;gap:12px;position:relative;margin-bottom:10px}.day>i{width:9px;height:9px;border-radius:50%;background:#3b5446;margin-top:30px;flex:none}
 .day:has(+.day):before{content:'';position:absolute;left:4px;top:42px;bottom:-36px;width:1px;background:#e0bd7840}
-.day>div{flex:1;border:1px solid #ffffff14;background:#ffffff08;border-radius:18px;padding:9px 14px}.day.w>i{background:#e0bd78}.day.w>div{border-color:#e0bd7866}
+.day>div{flex:1;border:1px solid #ffffff14;background:#ffffff08;border-radius:18px;padding:9px 14px}.day.w>i{background:#e0bd78}
 .steps{display:flex;gap:10px;margin-top:8px;font-size:13px;color:#d5ddd6}.steps b{width:20px;height:20px;border-radius:50%;background:#e0bd78;color:#14210f;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.pics div{background:radial-gradient(circle at 50% 30%,#2a4634,#0f2118);border:1.5px solid #ffffff14;border-radius:16px;text-align:center;padding:6px 2px 5px;font-size:11px;color:#c3cdc4;min-height:80px}.pics svg{display:block;margin:0 auto 2px}.pics .on{border-color:#e0bd78;color:#f3dca8}
 .shot{aspect-ratio:3/4;border-radius:18px;border:1px dashed #e0bd7866;background:#ffffff08;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#91a69a;font-size:26px}
@@ -58,7 +58,7 @@ html{background:linear-gradient(#0c1b15,#050c09 70%) fixed}body{background:none}
 body:before{content:'';position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(28% 22% at 74% 22%,#5d8a62aa,transparent),radial-gradient(30% 22% at 22% 52%,#e0bd7838,transparent),radial-gradient(34% 26% at 72% 78%,#2f7a6066,transparent);animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(7%,-6%) scale(1.12)}}
 .card,.day>div,.pics div,.shot,.chips span,.seg,input,textarea,select{background:linear-gradient(155deg,#ffffff1f,#ffffff08 45%,#ffffff05 70%,#ffffff12);border:1px solid #ffffff1a;border-top-color:#ffffff40;box-shadow:inset 0 1px 0 #ffffff1c,0 10px 28px #00000045}
-.lit,.pics .on,.day.w>div{border-color:#e0bd7866;border-top-color:#f8e3b4b0}.chips .on{border-color:#e0bd78;background:#e0bd7830}.warn{border-color:#e8a15a88;background:#e8a15a1c}
+.lit,.pics .on{border-color:#e0bd7866;border-top-color:#f8e3b4b0}.chips .on{border-color:#e0bd78;background:#e0bd7830}.warn{border-color:#e8a15a88;background:#e8a15a1c}
 .row input,.row input[type=time],.row input[type=date]{box-shadow:none;background:none;border:0}
 .shot{border-style:dashed}
 .arch{background:radial-gradient(55% 45% at 50% 42%,#e0bd7845,transparent),linear-gradient(165deg,#ffffff24,#ffffff06 40%,#1d3b2d55);border-color:#e0bd7860;border-top-color:#f8e3b4b0;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 0 6px #ffffff08,inset 0 0 0 7px #e0bd7830,0 18px 45px #00000055}
@@ -70,6 +70,10 @@ nav .lens{position:absolute;left:6px;top:6px;bottom:6px;width:calc(25% - 3px);bo
 nav.hold .lens{scale:1.14 1.3;transition:transform .09s linear,scale .3s cubic-bezier(.3,1.6,.5,1);background:radial-gradient(70% 45% at 50% 0,#ffffff55,transparent),linear-gradient(165deg,#ffffff24,#ffffff04 45%,#ffffff1f);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #ffffff70,inset 3px 0 7px #9fe8d055,inset -3px 0 7px #ffd99a66,0 10px 24px #0009;-webkit-backdrop-filter:brightness(1.35) saturate(220%);backdrop-filter:brightness(1.35) saturate(220%)}
 nav.hold .on{transform:translateY(-3px) scale(1.2);color:#ffe7b3}
 .pick .chips span{padding:8px 2px}
+.day.now>div{border:2px solid #f3dca8;box-shadow:0 0 10px #f3dca8aa,0 0 30px #e0bd7899,inset 0 0 18px #e0bd7830}.day.now>i{background:#ffe7b3;box-shadow:0 0 0 4px #e0bd7840,0 0 14px #ffe7b3}
+.two{display:flex;gap:10px;margin-top:10px}.two .btn,.two .ghost{margin:0;padding:11px}
+.pill{border:1px solid #e0bd78;border-radius:20px;padding:8px 13px;font-size:12px;color:#f3dca8;white-space:nowrap}
+#toast{position:fixed;left:14px;right:14px;bottom:92px;max-width:492px;margin:auto;z-index:5;border-radius:22px;padding:13px 16px;background:linear-gradient(160deg,#294a38,#13281d);border:1px solid #e0bd78;box-shadow:0 0 22px #e0bd7855,0 14px 34px #000c}
 
 /* motion: --s is the speed, set from Settings */
 body{--s:1}
@@ -114,7 +118,7 @@ const DEFAULTS = [
   head:'Completely dry scalp',steps:['After a bath, wait 15–20 minutes until roots are dry','Part your hair so you can see the skin','1 dropper: 6–8 drops on the crown, the rest across the top','Massage with finger pads for 30–60 seconds','Leave on overnight. No rinsing'],
   tip:'Every night, 30–45 minutes before you lie down.',why:'Supports growth on the crown and top.',works:'Redensyl and Anagain are cosmetic actives that aim to keep follicles in their growth phase. Results vary and take months.'}
 ];
-const fresh = () => ({ start: START, morning: '06:00', night: '21:00', notif: true, morningOn: true, nightOn: true, mode: 'auto', week: null, washDays: [1, 3, 5], days: {}, past: {}, moved: null, name: '', speed: 'slow', glass: true, products: JSON.parse(JSON.stringify(DEFAULTS)), log: {}, shots: {} });
+const fresh = () => ({ start: START, morning: '06:00', night: '21:00', notif: true, morningOn: true, nightOn: true, mode: 'auto', week: null, washDays: [1, 3, 5], days: {}, past: {}, moved: null, skipped: null, asked: null, name: '', speed: 'slow', glass: true, products: JSON.parse(JSON.stringify(DEFAULTS)), log: {}, shots: {} });
 
 let st = fresh(), broken = false;
 // never save over data we could not read
@@ -141,6 +145,7 @@ function art(p, h) {
 const thumb = p => `<div class="thumb">${art(p, p.photo ? 56 : 52)}</div>`;
 const item = (p, sub, right, go) => `<div class="card row tap" data-go="${go || 'product'}" data-arg="${p.id}">${thumb(p)}<div class="grow"><h3>${esc(p.name)}</h3><small>${esc(sub)}</small></div>${right || ''}</div>`;
 const seg = () => `<div class="seg ${cat === 'skin' ? 'r' : ''}"><i></i><span class="${cat === 'hair' ? 'on' : ''}" data-cat="hair">Hair care</span><span class="${cat === 'skin' ? 'on' : ''}" data-cat="skin">Skincare</span></div>`;
+const dayNames = list => list.map(d => fmt(d, {weekday:'short'})).join(', ');
 const back = label => `<div class="row" style="margin-bottom:8px"><span class="g" data-back style="padding:6px 12px 6px 0">‹ Back</span><small>${label}</small></div>`;
 
 let cat = 'hair', stack = [['today']], draft = {}, month = null, angle = 'front', form = null, plan = null, weekShift = 0;
@@ -154,12 +159,13 @@ const screens = {
   const top = `<div class="row"><div><small>${fmt(d, {weekday:'short', day:'numeric', month:'long'})}</small><h2>${(hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + (st.name ? ', ' + esc(st.name) : '') + '.'}</h2></div><small class="g">${before ? 'Starts ' + fmt(st.start, {weekday:'short', day:'numeric'}) : 'Day ' + (daysBetween(st.start, d) + 1)}</small></div>`;
   const wash = due(st, show).some(i => i.p.role === 'wash');
   const running = low(st).map(p => `<div class="card warn row tap" data-go="product" data-arg="${p.id}"><div><h3>${esc(p.name)} is running low</h3><small>About ${Math.max(0, Math.round((p.ml - used(st, p)) / p.amt))} uses left</small></div><span class="g">›</span></div>`).join('');
-  if (!items.length) return top + `<div style="height:12px"></div>` + seg() + `<div class="card" style="text-align:center;padding:60px 20px"><h2>Nothing for today</h2><p style="margin-top:8px">Change it in Plan, or add a ${cat === 'skin' ? 'skin' : 'hair'} product in Settings.</p></div>`;
+  const ask = forgotten(st, d) ? `<div class="card lit" style="margin-top:12px"><h3>No head bath logged yesterday</h3><p>Move it to today?</p><div class="two"><button class="btn" data-act="late" data-v="yes">Yes, move it</button><button class="ghost" data-act="late" data-v="no">No</button></div></div>` : '';
+  if (!items.length) return top + ask + `<div style="height:12px"></div>` + seg() + `<div class="card" style="text-align:center;padding:60px 20px"><h2>Nothing for today</h2><p style="margin-top:8px">Change it in Plan, or add a ${cat === 'skin' ? 'skin' : 'hair'} product in Settings.</p></div>`;
   const hero = items.find(i => i.p.role === 'wash') || items[0];
   const rest = items.filter(i => i !== hero);
   const morning = items.filter(i => i.p.role !== 'night');
   const done = morning.length && morning.every(i => log[i.p.id] > 0);
-  return top + `<div style="height:12px"></div>` + seg()
+  return top + ask + `<div style="height:12px"></div>` + seg()
    + `<h1 style="font-size:32px">${before ? 'Ready for' : cat === 'skin' ? 'Skin care,' : wash ? 'Wash day,' : weekday(show) === 0 ? 'Rest day,' : 'No wash,'}<br><i>${before ? DAYS[weekday(st.start)] + '.' : cat === 'skin' ? 'today.' : wash ? 'done right.' : weekday(show) === 0 ? 'enjoy it.' : 'keep the texture.'}</i></h1>`
    + `<div class="arch tap" data-go="product" data-arg="${hero.p.id}">${art(hero.p, 170)}<h2 style="font-size:24px">${esc(hero.p.name)}</h2><small>${esc(hero.p.company)} · ${esc(hero.amount)}</small></div>`
    + running
@@ -203,7 +209,7 @@ const screens = {
     const w = items.find(i => i.p.role === 'wash');
     const title = w ? w.p.name : weekday(x) === 0 ? 'Rest day' : 'No wash';
     const rest = items.filter(i => i !== w).map(i => i.p.role === 'styling' ? i.amount : i.p.role === 'night' ? `${i.p.name} ${clock(st.night)}` : i.p.name).join(' · ');
-    return `<div class="day ${w ? 'w' : ''}"><i></i><div style="${x === today() ? 'background:#e0bd7820' : ''}"><small>${fmt(x, {weekday:'short', day:'numeric', month:'long'})}${x === today() ? ' · Today' : ''}${st.days[x] ? ' · Changed' : ''}</small><h3 class="${w ? 'g' : ''}">${esc(title)}</h3><p style="font-size:12px">${esc(rest || (x < st.start ? 'Starts ' + fmt(st.start, {day:'numeric', month:'long'}) : 'Nothing else'))}</p></div></div>`;
+    return `<div class="day ${w ? 'w' : ''} ${x === today() ? 'now' : ''}"><i></i><div><small>${fmt(x, {weekday:'short', day:'numeric', month:'long'})}${x === today() ? ' · Today' : ''}</small><h3 class="${w ? 'g' : ''}">${esc(title)}</h3><p style="font-size:12px">${esc(rest || (x < st.start ? 'Starts ' + fmt(st.start, {day:'numeric', month:'long'}) : 'Nothing else'))}</p></div></div>`;
   }).join('');
  },
 
@@ -213,7 +219,7 @@ const screens = {
   const rows = [{id:'wash', name:'Shampoos, taking turns', sub:'The next bottle each time'}]
     .concat(st.products.filter(p => !p.removed).map(p => ({id:p.id, name:p.name, sub:(p.cat === 'skin' ? 'Skincare' : p.role === 'night' ? 'Night' : p.role === 'wash' ? 'Only this shampoo' : 'Morning'), p})));
   return back('Change the plan') + `<h1>${every ? 'Every ' + DAYS[wd] : DAYS[wd] + ' ' + short},<br><i>your way.</i></h1>`
-   + `<div><p style="margin:0 0 12px;font-size:11px;text-align:center">${every ? `A and B swap every other week. ${short} is in week ${weekAB(st, date) ? 'B' : 'A'}.` : 'Only this one day changes.'}</p></div>`
+   + `<div><p style="margin:0 0 12px;font-size:11px;text-align:center">${every ? `A and B swap every other week. ${short} is in week ${weekAB(st, date) ? 'B' : 'A'}.` : 'Your next bath days follow by themselves.'}</p></div>`
    + rows.map(r => every
       ? `<div class="card pick ${sel[r.id] ? 'lit' : ''}"><div class="row"><div class="grow"><h3>${esc(r.name)}</h3><small>${r.sub}</small></div>${r.p ? thumb(r.p) : ''}</div>${chips([['', 'Off'], ['w', 'Weekly'], ['0', 'Week A'], ['1', 'Week B']], v => (sel[r.id] || '') === v, 'slot', r.id)}</div>`
       : `<div class="card row tap ${sel[r.id] ? 'lit' : ''}" data-act="slot" data-arg="${r.id}" data-v="${sel[r.id] ? '' : 'w'}">${r.p ? thumb(r.p) : ''}<div class="grow"><h3>${esc(r.name)}</h3><small>${r.sub}</small></div><div class="tick ${sel[r.id] ? 'on' : ''}">${sel[r.id] ? '✓' : ''}</div></div>`).join('')
@@ -247,11 +253,12 @@ const screens = {
   const toggle = (k, t, sub) => `<div class="card row tap" data-act="flip" data-arg="${k}"><div><h3>${t}</h3><small>${sub}</small></div><div class="sw ${st[k] ? 'on' : ''}"></div></div>`;
   const pick = (title, html) => `<div class="card pick"><h3>${title}</h3>${html}</div>`;
   const t = today(), from = t < st.start ? st.start : t, ahead = [0,1,2,3,4,5,6].map(n => addDays(from, n));
-  const washed = st.products.some(p => p.role === 'wash' && (st.log[t] || {})[p.id] > 0);
   const washDay = t >= st.start && due(st, t).some(i => i.p.role === 'wash');
   const bath = st.moved && st.moved.date === t
     ? `<div class="card"><h3>Head bath logged today</h3><button class="ghost" data-act="unbath">Undo</button></div>`
-    : washed || washDay ? `<div class="card"><h3>Head bath today</h3><p>${washed ? 'Already logged.' : 'Today is already a wash day.'}</p></div>`
+    : washed(st, t) ? `<div class="card"><h3>Head bath today</h3><p>Already logged.</p></div>`
+    : st.skipped && st.skipped.date === t ? `<div class="card lit"><div class="row"><div><h3>Skipped today</h3><p>Next head bath${nextBaths(st, t).length > 1 ? 's' : ''}: <b class="g">${dayNames(nextBaths(st, t)) || 'none planned'}</b></p></div><span class="pill" data-act="unskip">Undo</span></div><p style="font-size:11px;margin-top:6px">Your usual days come back on Monday.</p></div>`
+    : washDay ? `<div class="card lit"><h3>Head bath today</h3><p>Not in the mood? Your bath days move by one day.</p><button class="ghost" style="margin:10px 0 2px" data-act="skip">Skip today's head bath</button></div>`
     : `<div class="card lit row tap" data-go="bath"><div><h3>I had a head bath today</h3><small>On a day without one</small></div><span class="g">›</span></div>`;
   const summary = wd => (st.week || autoWeek())[wd].map(e => { const [id, w] = e.split('@'), q = byId(id); const name = id === 'wash' ? 'Shampoo' : q && !q.removed ? q.name : ''; return name && name + (w === undefined ? '' : w === '0' ? ' (A)' : ' (B)'); }).filter(Boolean).join(' · ') || 'Nothing';
   const planBox = `<small style="margin:6px 0">My schedule</small>` + bath
@@ -259,7 +266,7 @@ const screens = {
    + (st.mode === 'own'
       ? [1,2,3,4,5,6,0].map(wd => `<div class="card row tap" data-go="day" data-arg="${ahead.find(d => weekday(d) === wd)}|week"><div class="grow"><h3>${DAYS[wd]}</h3><small>${esc(summary(wd))}</small></div><span class="g">Edit ›</span></div>`).join('')
       : pick('Wash days', chips([1,2,3,4,5,6,0].map(n => [n, DAYS[n].slice(0, 2)]), n => st.washDays.includes(n), 'washday')))
-   + pick('Change just one day', `<div class="chips" style="flex-wrap:wrap">${ahead.map(d => `<span style="flex:1 0 22%" class="${st.days[d] ? 'on' : ''}" data-go="day" data-arg="${d}|date">${fmt(d, {weekday:'short', day:'numeric'})}</span>`).join('')}</div>`)
+   + pick('Change a day', `<div class="chips" style="flex-wrap:wrap">${ahead.map(d => `<span style="flex:1 0 22%" class="${st.days[d] ? 'on' : ''}" data-go="day" data-arg="${d}|date">${fmt(d, {weekday:'short', day:'numeric'})}</span>`).join('')}</div>`)
    + time('start', 'Starts', 'Day 1', 'date');
   return `<h1>Settings</h1>` + planBox + `<button class="btn" data-go="photos" style="margin-bottom:14px">Weekly hair photos</button><small style="margin-bottom:6px">My products · swipe or tap</small>${seg()}<div id="swipe">`
    + (list.length ? `<div class="grid">${list.map(p => `<div class="card tap" data-go="product" data-arg="${p.id}">${art(p, 84)}<h3 style="font-size:13px">${esc(p.name)}</h3><small><span data-go="edit" data-arg="${p.id}">Edit</span> · <span data-act="remove" data-arg="${p.id}">Remove</span></small></div>`).join('')}</div>`
@@ -277,10 +284,10 @@ const screens = {
 
  bath() {
   const t = today(), washes = st.products.filter(p => p.role === 'wash' && !p.removed);
-  const next = [2, 4, 6].map(n => addDays(t, n)).filter(d => weekday(d) > weekday(t)).map(d => fmt(d, {weekday:'short'}));
+  const copy = JSON.parse(JSON.stringify(st)), moves = Object.keys(moveWashes(copy, t).days).length;
   return back('Head bath today') + `<h1>Which one<br><i>did you use?</i></h1>`
    + washes.map(p => `<div class="card row tap ${plan.bottle === p.id ? 'lit' : ''}" data-act="bottle" data-arg="${p.id}">${thumb(p)}<div class="grow"><h3>${esc(p.name)}</h3><small>${esc(p.company)}</small></div><div class="tick ${plan.bottle === p.id ? 'on' : ''}">${plan.bottle === p.id ? '✓' : ''}</div></div>`).join('')
-   + (next.length ? `<button class="btn" data-act="bath" data-v="move">Move my wash days: ${next.join(', ')}</button><p style="margin:0 2px 12px;font-size:11px;text-align:center">Only until Saturday. Your usual days come back next week.</p>` : '')
+   + (moves ? `<button class="btn" data-act="bath" data-v="move">Move my wash days: ${dayNames(nextBaths(copy, t))}</button><p style="margin:0 2px 12px;font-size:11px;text-align:center">Only until Saturday. Your usual days come back next week.</p>` : '')
    + `<button class="ghost" data-act="bath" data-v="keep">Keep my wash days as they are</button>`;
  },
 
@@ -334,13 +341,26 @@ function looks() {
 // from = [x, y] the new screen slides in from
 function render(still, from) {
   const [name, arg] = stack[stack.length - 1];
-  looks();
+  looks(); toast();
   main.className = still ? 'still' : '';
   main.style.setProperty('--dx', (from ? from[0] : 0) + 'px');
   main.style.setProperty('--dy', (from ? from[1] : 26) + 'px');
   main.innerHTML = screens[name](arg);
   rest();
   if (!still) scrollTo(0, 0);
+}
+// a short message above the bottom bar, gone at the next screen change
+let undoToast;
+function toast(title, sub, button, undo) {
+  const old = document.getElementById('toast');
+  if (old) old.remove();
+  undoToast = undo;
+  if (title) document.body.insertAdjacentHTML('beforeend', `<div id="toast" class="row" role="status"><div><h3>${title}</h3><small>${sub}</small></div><span class="pill" data-act="untoast">${button}</span></div>`);
+}
+function toastMoved(date, undo, button) {
+  const next = nextBaths(st, date), sameWeek = next.length && daysBetween(date, next[0]) <= 6 - weekday(date);
+  const off = Object.keys(Object.assign({}, undo.days, undo.past)).sort().filter(d => d !== date && noBath(st, planned(st, d)).length === planned(st, d).length);
+  if (next.length) toast((sameWeek ? 'Moved to ' : 'Next head bath: ') + dayNames(next), off.length ? `${dayNames(off).replace(/, (?=[^,]*$)/, ' and ')} ${off.length > 1 ? 'are' : 'is'} off` : 'Until Saturday', button, undo);
 }
 function tabTo(name) {
   const step = TABS.indexOf(name) - TABS.indexOf(stack[0][0]);
@@ -413,19 +433,35 @@ const acts = {
     const t = today(), id = plan.bottle;
     if (!id) return alert('Add a shampoo first.');
     freeze(st, t);
-    const log = st.log[t], days = { [t]: st.days[t] || null };
-    if (t >= st.start) st.days[t] = ['wash', ...planned(st, t).filter(x => x !== 'wash')];
+    const log = st.log[t], undo = { days: {}, past: {} };
+    if (t >= st.start) setDay(st, t, ['wash', ...planned(st, t).filter(x => x !== 'wash')], undo);
     st.log[t] = Object.assign({}, log, { [id]: 1 });
-    if (v === 'move') Object.assign(days, moveWashes(st, t));
-    st.moved = { date: t, id, log: log || null, days };
+    if (v === 'move') { dropBefore(st, t, undo); moveWashes(st, t, undo); }
+    st.moved = { date: t, id, log: log || null, ...undo };
     save(); window.back();
   },
   unbath() {
     const m = st.moved;
-    for (const d in m.days) if (m.days[d]) st.days[d] = m.days[d]; else delete st.days[d];
+    undoMove(st, m);
     if (m.log) st.log[m.date] = m.log; else delete st.log[m.date];
     st.moved = null; save(); render(true);
   },
+  skip() {
+    const t = today();
+    freeze(st, t);
+    st.skipped = { date: t, ...changeDay(st, t, noBath(st, planned(st, t))) };
+    save(); render(true);
+  },
+  unskip() { undoMove(st, st.skipped); st.skipped = null; save(); render(true); },
+  late(_, v) {
+    const t = today();
+    freeze(st, t);
+    st.asked = t;
+    const undo = v === 'yes' && changeDay(st, t, ['wash', ...planned(st, t)]);
+    save(); render(true);
+    if (undo) toastMoved(t, undo, 'Undo');
+  },
+  untoast() { undoMove(st, undoToast); save(); render(true); },
   week(_, v) { intro(false); weekShift += +v; render(false, [+v * 70, 0]); },
   slot(id, v) {
     plan.sel[id] = v;
@@ -437,15 +473,21 @@ const acts = {
     const { date, scope, sel } = plan;
     const ids = ['wash', ...st.products.filter(p => !p.removed).map(p => p.id)].filter(id => sel[id]);
     freeze(st, today());
+    st.skipped = null;   // its undo would overwrite this newer change
+    let undo;
     if (scope === 'week') {
       st.week = st.week || autoWeek();
       st.mode = 'own';
       st.week[weekday(date)] = ids.map(id => sel[id] === 'w' ? id : id + '@' + sel[id]);
       delete st.days[date];
-    } else st.days[date] = ids.filter(id => sel[id]);
+    } else undo = changeDay(st, date, ids);
     save(); window.back();
+    if (undo && Object.keys(undo.days).length + Object.keys(undo.past).length > 1) {
+      delete undo.days[date];   // the button keeps the edited day and puts the others back
+      toastMoved(date, undo, 'Only this day');
+    }
   },
-  resetday() { freeze(st, today()); delete st.days[plan.date]; save(); window.back(); },
+  resetday() { freeze(st, today()); st.skipped = null; delete st.days[plan.date]; save(); window.back(); },
   washday(_, v) { freeze(st, today()); st.washDays = st.washDays.includes(+v) ? st.washDays.filter(n => n !== +v) : st.washDays.concat(+v); save(); render(true); },
   speed(_, v) { st.speed = v; save(); render(true); },
   flip(k) { st[k] = !st[k]; save(); if (k === 'notif' && st.notif && A) A.askNotify(); render(true); },

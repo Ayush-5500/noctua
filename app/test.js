@@ -70,4 +70,38 @@ assert.strictEqual(c.due(bath, '2026-12-21', '2026-12-20').find(i => i.p.id === 
 // the phone's reminders follow the moved days
 const moved = c.notices(bath, '2026-12-20');
 assert.ok(moved.morning['2026-12-21'][0] === 'No wash today' && /^ad:/.test(moved.morning['2026-12-22'][1]));
+
+// Mon, Wed, Fri plan: skipping or moving one bath shifts the rest of that week only
+const week = (s, t = '2026-12-28') => [28, 29, 30, 31, 32, 33, 34, 35, 36, 37].map(n => c.due(s, c.addDays('2026-12-01', n - 1), t).some(i => i.p.role === 'wash') ? 'x' : '-').join('');
+const make = more => ({ ...st, start: '2026-12-21', log: {}, days: {}, past: {}, ...more });
+const drop = (s, d) => c.changeDay(s, d, c.noBath(s, c.planned(s, d)));
+const put = (s, d) => c.changeDay(s, d, ['wash', ...c.planned(s, d)]);
+let s = make(), u = drop(s, '2026-12-28');
+assert.strictEqual(week(s), '-x-x-x-x-x');                   // Tue Thu Sat, then Mon Wed
+assert.strictEqual(c.score({ ...s, log: { '2026-12-28': { sp: 1, se: 1 } } }, '2026-12-28'), 1);   // not a missed bath
+assert.deepStrictEqual(c.nextBaths(s, '2026-12-28'), ['2026-12-29', '2026-12-31', '2027-01-02']);
+drop(s, '2026-12-29');
+assert.strictEqual(week(s), '--x-x--x-x');                   // skipped again on Tuesday
+s = make(); u = drop(s, '2026-12-28'); c.undoMove(s, u);
+assert.strictEqual(week(s), 'x-x-x--x-x'); assert.deepStrictEqual(s.days, {});
+// Monday forgotten, bath added on Tuesday: Monday's frozen plan gives way too, and comes back on undo
+s = make(); c.freeze(s, '2026-12-29');
+assert.ok(c.forgotten(s, '2026-12-29') && !c.forgotten(s, '2026-12-30') && !c.forgotten({ ...s, asked: '2026-12-29' }, '2026-12-29'));
+u = put(s, '2026-12-29');
+assert.strictEqual(week(s, '2026-12-29'), '-x-x-x-x-x');
+c.undoMove(s, u); assert.strictEqual(week(s, '2026-12-29'), 'x-x-x--x-x');
+// Monday was taken: it stays, the others still move
+s = make({ log: { '2026-12-28': { hf: 1 } } }); c.freeze(s, '2026-12-29');
+assert.ok(!c.forgotten(s, '2026-12-29'));
+put(s, '2026-12-29'); assert.strictEqual(week(s, '2026-12-29'), 'xx-x-x-x-x');
+// Friday to Saturday, a skipped Saturday, and Sunday: next week keeps its usual days
+s = make(); drop(s, '2027-01-01'); assert.strictEqual(week(s), 'x-x--x-x-x');
+drop(s, '2027-01-02'); assert.strictEqual(week(s), 'x-x----x-x');
+assert.deepStrictEqual(c.nextBaths(s, '2027-01-02'), ['2027-01-04']);
+s = make(); put(s, '2027-01-03'); assert.strictEqual(week(s), 'x-x-x-xx-x');
+// other wash days keep their own gap, a named shampoo moves as itself, other edits change no days
+s = make({ washDays: [1, 4] }); drop(s, '2026-12-28'); assert.strictEqual(week(s), '-x--x--x--');
+s = make({ mode: 'own', week: { 1: ['ad', 'se'] } }); drop(s, '2026-12-28');
+assert.deepStrictEqual([c.planned(s, '2026-12-28'), c.planned(s, '2026-12-29')], [['se'], ['ad']]);
+s = make(); c.changeDay(s, '2026-12-28', ['ad']); assert.deepStrictEqual(Object.keys(s.days), ['2026-12-28']);
 console.log('all routine rules ok');

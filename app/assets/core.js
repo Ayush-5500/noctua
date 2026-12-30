@@ -38,18 +38,70 @@ function freeze(st, today) {
   for (let d = st.start; d < today; d = addDays(d, 1)) if (!st.past[d]) st.past[d] = planned(st, d);
 }
 
-// A head bath on a day without one: up to Saturday, wash days become every other day from today.
-// Returns what the changed dates held before, for undo.
-function moveWashes(st, today) {
-  const washes = st.products.filter(p => p.role === 'wash').map(p => p.id);
-  const end = addDays(today, 6 - weekday(today)), before = {};
-  st.days = st.days || {};
-  for (let n = 1, d = addDays(today, 1); d <= end; n++, d = addDays(d, 1)) {
-    const rest = planned(st, d).filter(id => id !== 'wash' && !washes.includes(id));
-    before[d] = st.days[d] || null;
-    st.days[d] = n % 2 ? rest : ['wash', ...rest];
+// Head bath entries in a day's list: the shared turn ('wash') or one named shampoo.
+const baths = (st, ids) => ids.filter(id => id === 'wash' || st.products.some(p => p.id === id && p.role === 'wash'));
+const noBath = (st, ids) => ids.filter(id => !baths(st, [id]).length);
+const washed = (st, date) => st.products.some(p => p.role === 'wash' && (st.log[date] || {})[p.id] > 0);
+
+// Every change to a date goes through here, so undo knows what it held before.
+const newUndo = () => ({ days: {}, past: {} });
+function setDay(st, date, ids, undo) {
+  const box = st.past && st.past[date] ? 'past' : 'days';
+  st[box] = st[box] || {};
+  if (!(date in undo[box])) undo[box][date] = st[box][date] || null;
+  st[box][date] = ids;
+}
+function undoMove(st, undo) {
+  for (const box of ['days', 'past']) for (const d in undo[box] || {}) {
+    if (undo[box][d]) st[box][d] = undo[box][d]; else delete st[box][d];
   }
-  return before;
+}
+
+// Up to Saturday, every head bath after this date comes one day later.
+// carry = the baths taken off the date itself, for a skipped day.
+function moveWashes(st, date, undo = newUndo(), carry = []) {
+  const end = addDays(date, 6 - weekday(date));
+  for (let d = addDays(date, 1); d <= end; d = addDays(d, 1)) {
+    const ids = planned(st, d), own = baths(st, ids);
+    if (own.length || carry.length) setDay(st, d, [...carry, ...noBath(st, ids)], undo);
+    carry = own;
+  }
+  return undo;
+}
+
+// A bath the day before that was never taken has moved here, so it is not a missed one.
+function dropBefore(st, date, undo) {
+  const d = addDays(date, -1), ids = planned(st, d);
+  if (d >= st.start && baths(st, ids).length && !washed(st, d)) setDay(st, d, noBath(st, ids), undo);
+}
+
+// Give one date a new list. If that adds or removes its head bath, the rest of the week follows.
+// A new week always starts with the usual days, so a change on Sunday moves nothing.
+function changeDay(st, date, ids) {
+  const undo = newUndo(), had = baths(st, planned(st, date)), now = baths(st, ids);
+  setDay(st, date, ids, undo);
+  if (!had.length === !now.length) return undo;
+  if (now.length) dropBefore(st, date, undo);
+  if (weekday(date) !== 0) moveWashes(st, date, undo, now.length ? [] : had);
+  return undo;
+}
+
+// The head bath dates left until Saturday; when there are none, the first one after that.
+function nextBaths(st, date) {
+  const end = addDays(date, 6 - weekday(date)), list = [];
+  for (let n = 1; n <= 14; n++) {
+    const d = addDays(date, n);
+    if (d > end && list.length) break;
+    if (baths(st, planned(st, d)).length) { list.push(d); if (d > end) break; }
+  }
+  return list;
+}
+
+// Yesterday's head bath was not logged and today has none: worth asking about.
+function forgotten(st, today) {
+  const y = addDays(today, -1);
+  return weekday(today) > 1 && y >= st.start && st.asked !== today && !washed(st, y) && !washed(st, today)
+    && baths(st, planned(st, y)).length > 0 && !baths(st, planned(st, today)).length;
 }
 
 // Shampoos take turns. The next one is the one after the last you actually used,
@@ -143,4 +195,4 @@ function notices(st, today) {
   return { start: st.start, on: st.notif, morningOn: st.morningOn !== false, nightOn: st.nightOn !== false, morningAt: st.morning, nightAt: st.night, morning, night };
 }
 
-if (typeof module !== 'undefined') module.exports = { key, addDays, weekday, nextWash, due, score, stats, used, low, notices, planned, autoDay, freeze, weekAB, mondayOf, moveWashes };
+if (typeof module !== 'undefined') module.exports = { key, addDays, weekday, nextWash, due, score, stats, used, low, notices, planned, autoDay, freeze, weekAB, mondayOf, moveWashes, noBath, changeDay, undoMove, nextBaths, forgotten };

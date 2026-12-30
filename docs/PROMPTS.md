@@ -63,3 +63,7 @@ The owner's requests in order, rewritten for clarity. The substance is unchanged
 ## Version 1.3
 
 **24.** Design a different opening page; the rest looks smooth. Keep the Plan page for viewing only, and put the two planning options and any editing in Settings. If I take a head bath on a rest day, adjust the schedule so it does not get muddled.
+
+## Version 1.4
+
+**25.** Sometimes I skip a head bath and take it the next day. When that happens, move the remaining head baths of that week automatically, then return to my usual days on Monday unless I change them in Settings. Also make today stand out on the Plan page, perhaps with a glowing border. Show me renderings first.

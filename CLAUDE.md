@@ -1,13 +1,14 @@
 # Noctua: instructions for an AI coding assistant
 
-You are continuing **Noctua**, an offline Android hair care routine app (latest version 1.3, versionCode 4). The owner is not a programmer: explain in plain words, decide small things yourself, and ask only about real choices.
+You are continuing **Noctua**, an offline Android hair care routine app (latest version 1.4, versionCode 5). The owner is not a programmer: explain in plain words, decide small things yourself, and ask only about real choices.
 
 Read this file, then `README.md`, then `docs/PROMPTS.md` (everything the owner asked for, edited for clarity).
 
 ## Rules the owner set
 - No internet permission, ever. Data and photos stay on the phone.
 - Dark mode only, deep green and gold, liquid glass surfaces (1.2). Do not change the look unless asked.
-- The automatic plan and "My plan" both stay. Changing a plan must never rewrite past days (`freeze` in core.js). The plan is edited only in Settings; the Plan page is view-only (1.3).
+- The automatic plan and "My plan" both stay. Changing a plan must never rewrite past days (`freeze` in core.js). The plan is edited only in Settings; the Plan page is view-only (1.3). One exception (1.4): a head bath moved to today takes yesterday's untaken one with it.
+- Skipping, adding or removing a head bath shifts the rest of that week by itself (`changeDay` in core.js); every new week starts with the usual days (1.4).
 - Notifications say only what to use and how much. No Done buttons on them; tapping opens the app.
 - Do not upload to GitHub without asking.
 

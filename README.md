@@ -6,7 +6,7 @@
 
 *An offline hair care routine for Android, with room for skincare. Dark green and gold.*
 
-### [⬇ Download Noctua 1.3 (APK)](https://github.com/Ayush-5500/noctua/releases/latest/download/Noctua_v1.3.apk)
+### [⬇ Download Noctua 1.4 (APK)](https://github.com/Ayush-5500/noctua/releases/latest/download/Noctua_v1.4.apk)
 
 No account · No internet permission · Your photos stay on your phone
 
@@ -30,6 +30,7 @@ No account · No internet permission · Your photos stay on your phone
 - Six weekly hair photos (front, left, right, back, top, crown) with first-against-latest comparison.
 - Home screen widget. Backup and restore to a file.
 
+- New in 1.4: skip a head bath and the rest of the week moves by itself; the usual days return on Monday. The app asks when a head bath was not logged. Today glows on the Plan page.
 - New in 1.3: the Plan page only shows your week; all changes are made in Settings. An "I had a head bath today" button can move the rest of the week's wash days. New opening page.
 - New in 1.2: your own weekly plan with week A and B, one-day changes, a liquid glass look with a hold-and-slide tab bar, a slow opening, and more settings.
 
